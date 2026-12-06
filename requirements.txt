@@ -1,0 +1,25 @@
+# 设备服务台直接依赖（版本取自 Python 3.11 本机环境）
+fastapi==0.141.1
+uvicorn==0.52.1
+pydantic==2.13.4
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+httpx==0.29.0
+
+# MCP 服务端 / 客户端
+mcp==2.3.0
+
+# LangGraph Agent
+langgraph==1.2.18
+langchain-core==1.7.1
+langchain-deepseek==1.1.1
+
+# 政策 RAG
+chromadb==1.5.9
+sentence-transformers==6.2.0
+# sentence-transformers 会带上 torch；CPU 版可先执行：
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# 测试
+pytest==9.2.0
+pytest-asyncio==1.5.0

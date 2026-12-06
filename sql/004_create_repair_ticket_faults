@@ -1,0 +1,20 @@
+-- 创建工单故障记录表（一对多）
+CREATE TABLE repair_ticket_faults (
+    -- 故障记录编号，主键
+    fault_id VARCHAR(50) PRIMARY KEY,
+
+    -- 所属工单，外键关联
+    ticket_id VARCHAR(50) NOT NULL,
+
+    -- 记录这条现象的员工（来自认证结果）
+    reporter_id VARCHAR(50) NOT NULL,
+
+    -- 故障描述，不能为空或全空格
+    fault_description TEXT NOT NULL CHECK (TRIM(fault_description) <> ''),
+
+    -- 记录时间
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    -- 外键约束
+    FOREIGN KEY (ticket_id) REFERENCES repair_tickets(ticket_id)
+);

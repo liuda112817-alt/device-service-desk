@@ -1,0 +1,29 @@
+# 本地环境变量与密钥，不要提交
+.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+
+# 编辑器与日志
+.idea/
+.vscode/
+*.log
+
+# 运行期生成的数据：向量库、SQLite 及其 WAL/SHM
+data/policy_chroma/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+
+# 测试运行时生成的临时向量库
+tests/policy_fix_config_*/

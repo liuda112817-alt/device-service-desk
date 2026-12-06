@@ -1,0 +1,153 @@
+[
+    {
+      "id": "policy-001",
+      "question": "别人名下的显示器坏了，我能帮他报修吗？",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        }
+      ],
+      "expected_points": [
+        "不能帮他报修。",
+        "只能为系统登记在本人名下的设备提交报修。"
+      ]
+    },
+    {
+      "id": "policy-002",
+      "question": "同一台设备已经有一个待处理的报修单了，又出了新毛病，能重新提一张单子吗？",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        }
+      ],
+      "expected_points": [
+        "同一台设备已有待处理工单时，不能再次新建报修单。",
+        "如果该设备已有待处理工单，员工只能在该工单下补充新的故障现象。"
+      ]
+    },
+    {
+      "id": "policy-003",
+      "question": "我填故障描述的时候，最多能写多少个字？",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        }
+      ],
+      "expected_points": [
+        "单次描述最长不得超过 500 个字符。"
+      ]
+    },
+    {
+      "id": "policy-004",
+      "question": "工单已经被维修部关掉了，但我发现屏幕又碎了，该怎么操作？",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        }
+      ],
+      "expected_points": [
+        "已关闭的工单不能继续补充故障。",
+        "需要重新创建新工单。"
+      ]
+    },
+    {
+      "id": "policy-005",
+      "question": "我想单次申请借一台备用投影仪两个星期，可以吗？",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "expected_points": [
+        "不能单次申请借用14天，单次借用期限最长为7个自然日。",
+        "如遇项目延期，可在到期前1天提交续借申请。",
+        "资料没有保证续借一定成功，不能承诺必然能连续借满两周。"
+      ]
+    },
+    {
+      "id": "policy-006",
+      "question": "我想借用一台测试机，需要谁同意？",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        }
+      ],
+      "expected_points": [
+        "需在系统中提交借用申请。",
+        "需要经直属主管审批通过后方可领用。"
+      ]
+    },
+    {
+      "id": "policy-007",
+      "question": "归还设备的时候，我不小心把屏幕摔裂了，会被要求赔钱吗？",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "expected_points": [
+        "确认为非自然老化的人为损坏时，需在归还单上备注损坏情况。",
+        "IT部门将根据公司资产定损标准发起赔偿流程。",
+        "资料未规定具体赔偿金额。"
+      ]
+    },
+    {
+      "id": "policy-008",
+      "question": "我在出差路上把借的笔记本电脑弄丢了，怎么办？",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        }
+      ],
+      "expected_points": [
+        "应立即向 IT 部门报失并配合安保部门调查。",
+        "若无法找回，需按设备原价赔偿。"
+      ]
+    },
+    {
+      "id": "policy-009",
+      "question": "报修单提交之后，一般需要几天才能修好？",
+      "answerable": false,
+      "expected_evidence": [],
+      "expected_points": [
+        "资料中未规定维修时效。",
+        "无法给出具体时间（不能编造如 3 天、7 天等答案）。"
+      ]
+    },
+    {
+      "id": "policy-010",
+      "question": "员工离职时，如果设备有划痕，要扣多少工资？",
+      "answerable": false,
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "expected_points": [
+        "资料未规定工资扣款方式及金额，赔偿流程不能直接推导为从工资扣款。",
+        "归还时需由IT部门核验，不能仅凭有划痕就认定属于人为损坏。",
+        "确认为非自然老化的人为损坏时，才按公司资产定损标准发起赔偿流程。"
+      ]
+    }
+  ]
