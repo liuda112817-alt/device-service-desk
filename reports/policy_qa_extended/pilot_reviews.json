@@ -1,0 +1,41 @@
+{
+  "eval-001": {
+    "answer_sha256": "e3ce84fb86bba40bb8c07e5a1adf20d54114bc6fbeaf56e52719be4ed4985b50",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "eval-002": {
+    "answer_sha256": "902d1f3631948c294875e1d933e34a1ddef020ef63cf3003f1c46ef34fa36e05",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": false,
+    "unsupported_claim": null,
+    "note": "回答了审批和领用流程，遗漏 7 个自然日的单次上限。"
+  },
+  "eval-003": {
+    "answer_sha256": "f5171dd2e9fbe633bc0404bbd6a825a158ef0a0ff92a8e1d44615ed775727aa1",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "eval-004": {
+    "answer_sha256": "c688e9b89cf296d7e9250ede26c354d8542a159d46985aeb1c2888a45f3f7f7f",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "eval-005": {
+    "answer_sha256": "b95697fe939ec997eff2beabdb78dd13e008e27dde563a319da1b2630460e1a8",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "eval-006": {
+    "answer_sha256": "c1fbb23299e97eb9d2c3e42d13f1bd5bcfe26f2f8a9a16e787076c340d7ea8e5",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  }
+}

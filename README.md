@@ -1,6 +1,6 @@
 # 设备服务台（device-service-desk）
 
-IT 设备维修工单与政策问答的综合练习项目：FastAPI 工单 API、PostgreSQL 持久化、政策 RAG（Chroma + BGE + DeepSeek）、MCP 只读工具服务、LangGraph Agent，以及配套 pytest 测试。
+IT 设备维修工单与政策问答的综合练习项目：FastAPI 工单 API、PostgreSQL 持久化、政策 RAG（Chroma + BGE + DeepSeek）、MCP 工具服务、LangGraph Agent，以及配套 pytest 测试。
 
 ## 功能模块
 
@@ -103,6 +103,10 @@ pytest
 ```
 
 部分工单测试依赖可用的 PostgreSQL 测试库；纯检索与图结构测试不依赖数据库。
+
+### 扩展政策问答评测
+
+新增 40 道分类型问答题，保留 10 道历史回归题和独立的 6 道试跑题。扩展集的 30 道证据题中，重排后 Top-2 全部命中 27 道，端到端严格通过 32/40。题集、判分口径、逐题输出和复跑命令见 [政策问答扩展评测](reports/policy_qa_extended/README.md)。
 
 ## 参考
 

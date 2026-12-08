@@ -58,6 +58,7 @@ def answer_policy_question(
     generate: Callable[[str], str] = generate,
     *,
     show_evidence: Callable[[list[dict]], None] | None = None,
+    show_candidates: Callable[[list[dict]], None] | None = None,
 ) -> str:
     """
     基于政策条款回答问题（RAG 主流程）。
@@ -71,6 +72,8 @@ def answer_policy_question(
 
     logger.info(" 向量召回 Top-3...")
     candidates = retrieve_policy_chunks(question, persist_dir, top_k=3)
+    if show_candidates is not None:
+        show_candidates(candidates)
 
     if not candidates:
         logger.warning("未检索到任何相关条款。")

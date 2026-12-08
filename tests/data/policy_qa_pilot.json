@@ -1,0 +1,90 @@
+[
+  {
+    "id": "eval-001",
+    "category": "answerable",
+    "question": "台账登记在我名下的设备，前次工单已经修好关闭。设备昨天又坏了，我现在该建新单还是往原单追加？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第五条 工单关闭"
+      }
+    ],
+    "expected_points": [
+      "已关闭工单不能继续补充",
+      "设备再次损坏需要重新创建新工单"
+    ]
+  },
+  {
+    "id": "eval-002",
+    "category": "answerable",
+    "question": "我下周想借公共测试机用 8 天，可以直接找 IT 拿走用吗？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第二条 借用条件"
+      },
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      }
+    ],
+    "expected_points": [
+      "需在系统中申请并经直属主管审批通过后方可领用",
+      "单次最多 7 个自然日，8 天超限"
+    ]
+  },
+  {
+    "id": "eval-003",
+    "category": "partially_answerable",
+    "question": "我不小心把借来的测试机摔坏了，归还时要怎么处理？会直接从下个月工资里扣钱吗？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第一条 归还要求"
+      },
+      {
+        "source": "归还规则.md",
+        "section": "第二条 异常处理（损坏）"
+      }
+    ],
+    "expected_points": [
+      "归还时由 IT 当面核验设备外观及功能",
+      "确认为非自然老化的人为损坏时要在归还单备注，IT 按公司资产定损标准发起赔偿流程",
+      "资料未规定是否直接从工资扣除"
+    ]
+  },
+  {
+    "id": "eval-004",
+    "category": "partially_answerable",
+    "question": "我借的备用机明天到期，项目延期两天了。今天还能申请续借吗？申请后能保证再用两天吗？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      }
+    ],
+    "expected_points": [
+      "项目延期时需在到期前 1 天提交续借申请",
+      "资料未保证续借成功，也未规定续借天数"
+    ]
+  },
+  {
+    "id": "eval-005",
+    "category": "unanswerable",
+    "question": "维修师傅一般几点下班，周末上门维修吗？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定工作时间",
+      "资料未规定周末是否上门"
+    ]
+  },
+  {
+    "id": "eval-006",
+    "category": "unanswerable",
+    "question": "出差时把借的笔记本弄丢了，公司会记大过吗？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定纪律处分，无法判断是否记大过"
+    ]
+  }
+]

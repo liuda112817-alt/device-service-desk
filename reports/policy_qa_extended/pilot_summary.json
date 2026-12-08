@@ -1,0 +1,23 @@
+{
+  "answerable": {
+    "cases": 2,
+    "all_points_met": 1,
+    "citations_supported": 1,
+    "unsupported_answer_count": 0,
+    "full_pass": 1
+  },
+  "partially_answerable": {
+    "cases": 2,
+    "all_points_met": 2,
+    "citations_supported": 2,
+    "unsupported_answer_count": 0,
+    "full_pass": 2
+  },
+  "unanswerable": {
+    "cases": 2,
+    "all_points_met": 2,
+    "citations_supported": 0,
+    "unsupported_answer_count": 0,
+    "full_pass": 2
+  }
+}

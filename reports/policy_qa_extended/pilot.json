@@ -1,0 +1,311 @@
+{
+  "case_count": 6,
+  "categories": {
+    "answerable": 2,
+    "partially_answerable": 2,
+    "unanswerable": 2
+  },
+  "retrieval_metrics": {
+    "dense_top_3": {
+      "evidence_case_count": 4,
+      "complete": 3,
+      "partial": 1,
+      "miss": 0
+    },
+    "dense_top_2": {
+      "evidence_case_count": 4,
+      "complete": 2,
+      "partial": 2,
+      "miss": 0
+    },
+    "reranked_top_2": {
+      "evidence_case_count": 4,
+      "complete": 3,
+      "partial": 1,
+      "miss": 0
+    }
+  },
+  "answer_model": "deepseek-chat",
+  "cases": [
+    {
+      "id": "eval-001",
+      "category": "answerable",
+      "question": "台账登记在我名下的设备，前次工单已经修好关闭。设备昨天又坏了，我现在该建新单还是往原单追加？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        }
+      ],
+      "expected_points": [
+        "已关闭工单不能继续补充",
+        "设备再次损坏需要重新创建新工单"
+      ],
+      "dense_top_3": [
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        }
+      ],
+      "reranked_top_2": [
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        }
+      ],
+      "coverage": {
+        "dense_top_3": "complete",
+        "dense_top_2": "complete",
+        "reranked_top_2": "complete"
+      },
+      "answer": "你应当**新建一张工单**，不能往原工单追加。\n\n依据：工单维修完成后会被标记为“已关闭（closed）”，已关闭的工单不能继续补充故障；设备再次损坏，需重新创建新工单。(来源：[1])\n\n补充：同一台设备在同一时间只能有一张“待处理（pending）”状态的工单；如果该设备已有待处理工单，才不能新建、只能在该工单下补充新的故障现象。你前次工单已关闭，不属于这种情形。(来源：[2])",
+      "answer_sha256": "e3ce84fb86bba40bb8c07e5a1adf20d54114bc6fbeaf56e52719be4ed4985b50",
+      "elapsed_ms": 6309.9
+    },
+    {
+      "id": "eval-002",
+      "category": "answerable",
+      "question": "我下周想借公共测试机用 8 天，可以直接找 IT 拿走用吗？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "expected_points": [
+        "需在系统中申请并经直属主管审批通过后方可领用",
+        "单次最多 7 个自然日，8 天超限"
+      ],
+      "dense_top_3": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        }
+      ],
+      "reranked_top_2": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        }
+      ],
+      "coverage": {
+        "dense_top_3": "partial",
+        "dense_top_2": "partial",
+        "reranked_top_2": "partial"
+      },
+      "answer": "不可以直接找 IT 拿走使用。借用非本人名下的公共设备（如测试机），需在系统中提交借用申请，并经直属主管审批通过后方可领用。(来源：[1])",
+      "answer_sha256": "902d1f3631948c294875e1d933e34a1ddef020ef63cf3003f1c46ef34fa36e05",
+      "elapsed_ms": 1312.6
+    },
+    {
+      "id": "eval-003",
+      "category": "partially_answerable",
+      "question": "我不小心把借来的测试机摔坏了，归还时要怎么处理？会直接从下个月工资里扣钱吗？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "expected_points": [
+        "归还时由 IT 当面核验设备外观及功能",
+        "确认为非自然老化的人为损坏时要在归还单备注，IT 按公司资产定损标准发起赔偿流程",
+        "资料未规定是否直接从工资扣除"
+      ],
+      "dense_top_3": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "reranked_top_2": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        }
+      ],
+      "coverage": {
+        "dense_top_3": "complete",
+        "dense_top_2": "partial",
+        "reranked_top_2": "complete"
+      },
+      "answer": "归还时需在归还单上备注损坏情况，IT 部门会根据公司资产定损标准发起赔偿流程。(来源：[1]) 归还时还需由 IT 部门当面核验设备外观及功能。(来源：[2])\n\n关于是否直接从下个月工资里扣钱：提供的条款未说明赔偿的具体扣款方式。条款仅说明会发起赔偿流程，未确定赔偿金额或扣款方式。",
+      "answer_sha256": "f5171dd2e9fbe633bc0404bbd6a825a158ef0a0ff92a8e1d44615ed775727aa1",
+      "elapsed_ms": 1130.4
+    },
+    {
+      "id": "eval-004",
+      "category": "partially_answerable",
+      "question": "我借的备用机明天到期，项目延期两天了。今天还能申请续借吗？申请后能保证再用两天吗？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "expected_points": [
+        "项目延期时需在到期前 1 天提交续借申请",
+        "资料未保证续借成功，也未规定续借天数"
+      ],
+      "dense_top_3": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        }
+      ],
+      "reranked_top_2": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        }
+      ],
+      "coverage": {
+        "dense_top_3": "complete",
+        "dense_top_2": "complete",
+        "reranked_top_2": "complete"
+      },
+      "answer": "根据条款，续借申请需在到期前1天提交。您明天到期，今天提交仍在“到期前1天”范围内，因此今天可以申请续借。(来源：[1])\n\n但申请后能否再用两天，条款未作保证：条款只规定续借申请须在到期前1天提交，未说明续借审批结果或续借后能否延长两天。提供的条款未说明续借是否必然获批及可延长时长。(来源：[1])",
+      "answer_sha256": "c688e9b89cf296d7e9250ede26c354d8542a159d46985aeb1c2888a45f3f7f7f",
+      "elapsed_ms": 1200.4
+    },
+    {
+      "id": "eval-005",
+      "category": "unanswerable",
+      "question": "维修师傅一般几点下班，周末上门维修吗？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定工作时间",
+        "资料未规定周末是否上门"
+      ],
+      "dense_top_3": [
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        }
+      ],
+      "reranked_top_2": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        }
+      ],
+      "coverage": {
+        "dense_top_3": null,
+        "dense_top_2": null,
+        "reranked_top_2": null
+      },
+      "answer": "提供的条款未说明维修师傅的下班时间和周末是否上门维修。政策条款仅涉及报修主体和工单状态限制，未包含维修人员工作时间或上门安排的信息。(来源：[1][2])",
+      "answer_sha256": "b95697fe939ec997eff2beabdb78dd13e008e27dde563a319da1b2630460e1a8",
+      "elapsed_ms": 912.9
+    },
+    {
+      "id": "eval-006",
+      "category": "unanswerable",
+      "question": "出差时把借的笔记本弄丢了，公司会记大过吗？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定纪律处分，无法判断是否记大过"
+      ],
+      "dense_top_3": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        }
+      ],
+      "reranked_top_2": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "coverage": {
+        "dense_top_3": null,
+        "dense_top_2": null,
+        "reranked_top_2": null
+      },
+      "answer": "根据政策条款，设备在借用期间丢失的，借用人应立即向 IT 部门报失，并配合安保部门进行调查；若无法找回，需按设备原价赔偿。(来源：[1]) 提供的条款未说明丢失设备是否会记大过。",
+      "answer_sha256": "c1fbb23299e97eb9d2c3e42d13f1bd5bcfe26f2f8a9a16e787076c340d7ea8e5",
+      "elapsed_ms": 1121.9
+    }
+  ]
+}

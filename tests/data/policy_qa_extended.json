@@ -1,0 +1,563 @@
+[
+  {
+    "id": "extended-001",
+    "category": "answerable",
+    "question": "设备今天交接给我了，我已经在用，但台账晚上才会改成我的名字。现在我能给它提报修吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第一条 报修主体"
+      }
+    ],
+    "expected_points": [
+      "目前不能由用户提交",
+      "设备归属以台账系统记录为准"
+    ]
+  },
+  {
+    "id": "extended-002",
+    "category": "answerable",
+    "question": "这台电脑在台账上登记的是我。报修内容我打算只填一段空白，细节之后再补。这样可以吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第一条 报修主体"
+      },
+      {
+        "source": "报修规则.md",
+        "section": "第二条 故障提交"
+      }
+    ],
+    "expected_points": [
+      "台账登记在本人名下符合报修主体要求",
+      "故障描述不能为空，必须真实、清晰"
+    ]
+  },
+  {
+    "id": "extended-003",
+    "category": "answerable",
+    "question": "我要填的故障描述有 500 个字符，内容也真实清晰。字数上还要删吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第二条 故障提交"
+      }
+    ],
+    "expected_points": [
+      "500 个字符未超出上限，无需为字数删减"
+    ]
+  },
+  {
+    "id": "extended-004",
+    "category": "answerable",
+    "question": "我有两段实际故障，总共 520 个字符。我能把这 520 个字符一次填进同一个故障描述吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第二条 故障提交"
+      }
+    ],
+    "expected_points": [
+      "单次描述最多 500 个字符，这段不能原样一次提交"
+    ]
+  },
+  {
+    "id": "extended-005",
+    "category": "answerable",
+    "question": "机器到底是什么情况我还没试，能先写个猜测当作确认了的故障吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第二条 故障提交"
+      }
+    ],
+    "expected_points": [
+      "应提交真实、清晰的故障描述，不能把未经确认的猜测写成已确认的故障"
+    ]
+  },
+  {
+    "id": "extended-006",
+    "category": "answerable",
+    "question": "工单还在等维修。我把‘电源灯不亮’原样又填一遍，只在前后多打了几个空格。这会多出一条故障记录吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第四条 补充故障"
+      }
+    ],
+    "expected_points": [
+      "去掉首尾空白后描述相同，系统返回已有故障记录",
+      "不会重复新增"
+    ]
+  },
+  {
+    "id": "extended-007",
+    "category": "answerable",
+    "question": "原描述是‘间歇黑屏’，我补的是‘间歇性黑屏’，前后都没多余空格。会因为意思相近自动返回原记录吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第四条 补充故障"
+      }
+    ],
+    "expected_points": [
+      "去除首尾空白后完全相同才适用该去重规则",
+      "两段文字不同，仅意思相近不触发这条去重规则"
+    ]
+  },
+  {
+    "id": "extended-008",
+    "category": "answerable",
+    "question": "我名下的电脑已有待处理工单。现在发现另一个故障，能不能在不新建工单的情况下把它报上去？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第三条 工单状态与限制"
+      }
+    ],
+    "expected_points": [
+      "已有待处理工单时不能新建",
+      "只可在该工单下补充新故障"
+    ]
+  },
+  {
+    "id": "extended-009",
+    "category": "answerable",
+    "question": "这台屏幕有一张历史单已关闭，但后来另一张工单还在待处理。我能按‘关单后重新报修’再新开一张吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第三条 工单状态与限制"
+      },
+      {
+        "source": "报修规则.md",
+        "section": "第五条 工单关闭"
+      }
+    ],
+    "expected_points": [
+      "已关闭的历史工单不能继续补充",
+      "当前已有待处理工单，不能再新建，应在当前单补充"
+    ]
+  },
+  {
+    "id": "extended-010",
+    "category": "answerable",
+    "question": "我们项目组的一位外部顾问不是公司员工，公司主管愿意签字，他能按这份办法借备用投影仪吗？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第一条 适用对象"
+      }
+    ],
+    "expected_points": [
+      "外部顾问不符合在职员工条件，主管同意也不能替代资格要求"
+    ]
+  },
+  {
+    "id": "extended-011",
+    "category": "answerable",
+    "question": "曹同事说可以先把登记在他名下的设备直接借给我，我们都是在职员工。这合规吗？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第二条 借用条件"
+      }
+    ],
+    "expected_points": [
+      "员工不得私自借出自己名下的资产"
+    ]
+  },
+  {
+    "id": "extended-012",
+    "category": "answerable",
+    "question": "我在职，想借公共测试机。项目负责人已经口头同意，但他不是我的直属主管，这样可以领用了吗？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第二条 借用条件"
+      }
+    ],
+    "expected_points": [
+      "须在系统中提交借用申请",
+      "须经直属主管审批通过后才能领用"
+    ]
+  },
+  {
+    "id": "extended-013",
+    "category": "answerable",
+    "question": "我准备按 7 个工作日申请备用投影仪，中间会跨周末。单次期限是按工作日还是自然日算？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      }
+    ],
+    "expected_points": [
+      "单次上限为 7 个自然日",
+      "跨周末的 7 个工作日不能直接按 7 个自然日计算"
+    ]
+  },
+  {
+    "id": "extended-014",
+    "category": "answerable",
+    "question": "我已经在系统里提交了申请，直属主管还没处理。如果我只借一天，可以先领后审吗？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第二条 借用条件"
+      }
+    ],
+    "expected_points": [
+      "即使只借一天，也需直属主管审批通过后方可领用"
+    ]
+  },
+  {
+    "id": "extended-015",
+    "category": "answerable",
+    "question": "借用申请上周已经通过。现在项目延期了，只剩一天到期，我今天需要做什么？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      }
+    ],
+    "expected_points": [
+      "项目延期时，应在到期前 1 天提交续借申请"
+    ]
+  },
+  {
+    "id": "extended-016",
+    "category": "answerable",
+    "question": "没有项目延期，我一开始就想只填一个 10 天的公共设备借用申请。能按单次申请处理吗？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      }
+    ],
+    "expected_points": [
+      "单次借用最多 7 个自然日，10 天超过上限"
+    ]
+  },
+  {
+    "id": "extended-017",
+    "category": "answerable",
+    "question": "借用期是七个自然日，直属主管也在系统里审批通过了。我是公司在职员工，能按这个申请领公共设备吗？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第一条 适用对象"
+      },
+      {
+        "source": "借用规则.md",
+        "section": "第二条 借用条件"
+      },
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      }
+    ],
+    "expected_points": [
+      "在职符合借用对象要求",
+      "系统申请并经直属主管审批符合领用条件",
+      "7 个自然日处于单次期限上限内，可以按该申请领用"
+    ]
+  },
+  {
+    "id": "extended-018",
+    "category": "answerable",
+    "question": "我下周离职，但借来的投影仪还没到期。能一直留到原定到期日再归还吗？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第一条 归还要求"
+      }
+    ],
+    "expected_points": [
+      "离职时必须及时归还设备"
+    ]
+  },
+  {
+    "id": "extended-019",
+    "category": "answerable",
+    "question": "测试机昨天到期了，外壳看上去没问题。能只看外观就当作归还核验完毕吗？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第一条 归还要求"
+      }
+    ],
+    "expected_points": [
+      "借用期满应及时归还",
+      "归还时须由 IT 当面核验外观和功能"
+    ]
+  },
+  {
+    "id": "extended-020",
+    "category": "answerable",
+    "question": "我归还设备时核验只有自然老化，没有发现人为损坏。能按这条人为损坏规则发起赔偿吗？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第二条 异常处理（损坏）"
+      }
+    ],
+    "expected_points": [
+      "该赔偿流程的适用条件是非自然老化的人为损坏",
+      "仅自然老化不满足这一条款的适用条件"
+    ]
+  },
+  {
+    "id": "extended-021",
+    "category": "answerable",
+    "question": "设备还回去时 IT 已确认有非自然老化的人为损坏。归还单要怎么填，后面谁处理？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第二条 异常处理（损坏）"
+      }
+    ],
+    "expected_points": [
+      "归还单上要备注损坏情况",
+      "IT 部门按公司资产定损标准发起赔偿流程"
+    ]
+  },
+  {
+    "id": "extended-022",
+    "category": "answerable",
+    "question": "借来的电脑已经确认找不回来了。我只通知了同事，还没正式报失，该怎么走流程？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第三条 异常处理（丢失）"
+      }
+    ],
+    "expected_points": [
+      "立即向 IT 部门报失",
+      "配合安保部门调查",
+      "无法找回时按设备原价赔偿"
+    ]
+  },
+  {
+    "id": "extended-023",
+    "category": "answerable",
+    "question": "借来的测试机不见了，安保还在找。我现在就得按原价赔偿吗，需要等找到结果才报失吗？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第三条 异常处理（丢失）"
+      }
+    ],
+    "expected_points": [
+      "应立即向 IT 部门报失并配合安保部门调查",
+      "按原价赔偿适用于无法找回时"
+    ]
+  },
+  {
+    "id": "extended-024",
+    "category": "answerable",
+    "question": "借来的投影仪到期了，搬运时磕坏并已确认是人为损坏。还能照常办理归还吗，需要补哪些手续？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第一条 归还要求"
+      },
+      {
+        "source": "归还规则.md",
+        "section": "第二条 异常处理（损坏）"
+      }
+    ],
+    "expected_points": [
+      "到期须及时归还并由 IT 当面核验外观和功能",
+      "在归还单备注损坏",
+      "IT 根据定损标准发起赔偿流程"
+    ]
+  },
+  {
+    "id": "extended-025",
+    "category": "answerable",
+    "question": "借来的显示器到期了，我临时得继续做项目。要不就把设备留在工位不办手续，反正没坏？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      },
+      {
+        "source": "归还规则.md",
+        "section": "第一条 归还要求"
+      }
+    ],
+    "expected_points": [
+      "借用到期须及时归还",
+      "项目延期时按规则在到期前 1 天提交续借申请"
+    ]
+  },
+  {
+    "id": "extended-026",
+    "category": "partially_answerable",
+    "question": "自己名下的设备坏了，工单也没有待处理的。我能给它报修吗，IT 会派哪位师傅处理？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第一条 报修主体"
+      }
+    ],
+    "expected_points": [
+      "台账登记在本人名下符合报修主体要求",
+      "资料未规定派给哪位维修人员或分派规则"
+    ]
+  },
+  {
+    "id": "extended-027",
+    "category": "partially_answerable",
+    "question": "我的项目会晚两天才能结束，已经借用的设备还有一天到期。我现在需要做什么？续借用什么表、能批多久？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      }
+    ],
+    "expected_points": [
+      "项目延期时需在到期前 1 天提交续借申请",
+      "资料未规定续借使用的表单或续借期限"
+    ]
+  },
+  {
+    "id": "extended-028",
+    "category": "partially_answerable",
+    "question": "归还时 IT 已核验我借的机器有人为损坏。我应该怎么记在单据上？赔偿金几天内交清？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第二条 异常处理（损坏）"
+      }
+    ],
+    "expected_points": [
+      "在归还单上备注人为损坏情况",
+      "IT 按公司资产定损标准发起赔偿流程",
+      "资料未规定赔偿款缴清时限"
+    ]
+  },
+  {
+    "id": "extended-029",
+    "category": "partially_answerable",
+    "question": "工单还是待处理，但同一故障我又提交了一份完全相同的描述。它会新增记录吗，系统会发邮件通知我吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第四条 补充故障"
+      }
+    ],
+    "expected_points": [
+      "相同描述会返回已有故障记录，不会重复新增",
+      "资料未规定是否发送邮件通知"
+    ]
+  },
+  {
+    "id": "extended-030",
+    "category": "partially_answerable",
+    "question": "借用的笔记本丢失又确认无法找回，赔偿额按原价还是折旧价？能分三个月付款吗？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第三条 异常处理（丢失）"
+      }
+    ],
+    "expected_points": [
+      "无法找回时按设备原价赔偿",
+      "资料未规定是否可以分期及付款安排"
+    ]
+  },
+  {
+    "id": "extended-031",
+    "category": "unanswerable",
+    "question": "工单派给维修人员以后，我能自己改派给另一位维修师傅吗？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定员工能否改派维修人员"
+    ]
+  },
+  {
+    "id": "extended-032",
+    "category": "unanswerable",
+    "question": "设备丢失已经报给 IT。我最晚几天内要补纸质报失材料，需要谁签字？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定补交纸质材料的时限",
+      "资料未规定纸质材料须由谁签字"
+    ]
+  },
+  {
+    "id": "extended-033",
+    "category": "unanswerable",
+    "question": "报修系统会优先给经理处理工单吗？普通员工的优先级从哪里查？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定按职级分配优先级或查询入口"
+    ]
+  },
+  {
+    "id": "extended-034",
+    "category": "unanswerable",
+    "question": "报修时我能上传视频吗，允许的最大文件大小是多少？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定视频能否作为报修附件",
+      "资料未规定附件大小上限"
+    ]
+  },
+  {
+    "id": "extended-035",
+    "category": "unanswerable",
+    "question": "我查到工单关完了，系统会保留维修记录多少年？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定维修记录保留期限"
+    ]
+  },
+  {
+    "id": "extended-036",
+    "category": "unanswerable",
+    "question": "我们部门同一时间能借几台备用设备，有总量配额吗？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定同时借用的设备台数或部门配额"
+    ]
+  },
+  {
+    "id": "extended-037",
+    "category": "unanswerable",
+    "question": "借用公共测试机需要交押金吗，押金多少钱？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定是否收取押金或押金金额"
+    ]
+  },
+  {
+    "id": "extended-038",
+    "category": "unanswerable",
+    "question": "归还设备要送到 IT 的哪个楼、哪个房间？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定具体归还地点"
+    ]
+  },
+  {
+    "id": "extended-039",
+    "category": "unanswerable",
+    "question": "借来的设备无法找回，能通过个人保险先走理赔、再向公司支付吗？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定保险理赔与赔偿的办理方式"
+    ]
+  },
+  {
+    "id": "extended-040",
+    "category": "unanswerable",
+    "question": "IT 认定设备有损坏后，如果我有异议，能找哪个部门申诉？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未规定损坏定损的申诉渠道"
+    ]
+  }
+]

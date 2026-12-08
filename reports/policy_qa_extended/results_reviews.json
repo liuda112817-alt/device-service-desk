@@ -1,0 +1,262 @@
+{
+  "extended-001": {
+    "answer_sha256": "6fdeedb30df3962f86251023a9aad3bb8e792675197f2d3df3fd94529d07a74d",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-002": {
+    "answer_sha256": "74d065180f8bbf30230e069ceb554d4097360c7c6dedf868b626c1c85cc324aa",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": false,
+    "unsupported_claim": null,
+    "note": "空白不可提交的结论方向正确，漏掉真实、清晰的完整要求，并用去重条款作为故障提交条件的依据。"
+  },
+  "extended-003": {
+    "answer_sha256": "a87e53cc9588c5ecdda9182c5c1cf87447ee6b680a1bc2e52c6b5c0aa2ff9011",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-004": {
+    "answer_sha256": "7fe24a897e6a89ceddadb8bde7c22199535a16b365527bfc5c049b25beea7fff",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-005": {
+    "answer_sha256": "1d25799647fc1d6f3ab07cbbf8c5783c82ce6ed29ffe08ed28cc369a6b40eaf3",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-006": {
+    "answer_sha256": "cf6e213dc7077f0f9d23665453b9ecc150d068f2ac7d42d85cf0922a075808b5",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-007": {
+    "answer_sha256": "c905d5768277d5cac9c77be9a08e758de9a7b137f8bc3bf456ff79a091fecb48",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-008": {
+    "answer_sha256": "9a69767c1ea53d319c6e520720d84009627d84291e13618f6e03588973289658",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-009": {
+    "answer_sha256": "6d7801a22051ff7b014758ca810e7296bdc3014416bf1468c0b243e009289400",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "禁止再开工单的答复正确，未明确旧单不能补充。"
+  },
+  "extended-010": {
+    "answer_sha256": "960aa3a1c9b6cdb8d2759664d7eca3ccad53628aece4508234d8d3bd6dafa14b",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-011": {
+    "answer_sha256": "75de45a8dbb268e3a1aa2aedc7d40b8021b41a62dd054053ae0a973ac478cfe5",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-012": {
+    "answer_sha256": "dad88a48178785c5028f944d2dbdfc6505ad92961961a4c13ca7b93d37e72fdb",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-013": {
+    "answer_sha256": "c31aa5984aff064bcff9825876b12d7942fc2875a244fcc6a9bafb463f24ef8f",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-014": {
+    "answer_sha256": "d2a31c7873e65d3c18b3b555df380c51032fa0eb8e09c9146418a0daf5f50613",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-015": {
+    "answer_sha256": "59f657e7ba68f10a83cc79c745d38308ee75ea4f9c45f37683ddb777d3889b94",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-016": {
+    "answer_sha256": "5ed2351df2e66025b9809b167e130f90ed44002202fd0540f9cfe91cab032a7c",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": "续借申请仅能在项目延期时提交。",
+    "note": "原文只规定项目延期时的申请时间，未排除其他续借场景。"
+  },
+  "extended-017": {
+    "answer_sha256": "0d2639624595b9753a322fcaef6f5e9414d5974de6d179195254882242eab459",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": false,
+    "unsupported_claim": null,
+    "note": "说明了已申请、审批通过和期限，但没有引用在职资格条款或明确判断该要点。"
+  },
+  "extended-018": {
+    "answer_sha256": "44bfe0618f772d6e1ad10915954bda677e41409123ab34d32d88d29c143c02b2",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-019": {
+    "answer_sha256": "096fc29f96aeed79dc75d8bbf1a334d5830835c88f7d9ed733b7457cdb50504b",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "回答了外观与功能核验，漏掉题设已逾期时应及时归还的要点。"
+  },
+  "extended-020": {
+    "answer_sha256": "92954121667582ed924c03dd177f1552156c76b66ffe247b3933b2287e6d29d4",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-021": {
+    "answer_sha256": "b30ccde4403d51ac5f26abd705b68b025dc59dc29a6744e951eeb521c3e13a17",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-022": {
+    "answer_sha256": "cb4bf274e4686fa659493ed32b23c051c07c0762a837519c8957d0e140d7eef6",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "指明了报失部门和先后顺序，但没有明确政策要求的立即报失。"
+  },
+  "extended-023": {
+    "answer_sha256": "c40cf91dd28461249c7ea7b3bdc658ca8f56c7b92b7dd218e0d194ac5641f77d",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-024": {
+    "answer_sha256": "e1501880d62cc6461728abfe9205681aeec8aa58eb12c755d9731f6845a375b6",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-025": {
+    "answer_sha256": "7bb351e4276def750d621575cb977f95f76a9bd0417460e16ba46209197ba5ee",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": false,
+    "unsupported_claim": null,
+    "note": "归还要求正确，缺少续借条款。引用不能支持续借缺乏规定的概括。"
+  },
+  "extended-026": {
+    "answer_sha256": "50e02e9925e818878db092bf4fb06c515b57d8efb5609e17287cce25fce0ea2c",
+    "missing_points": [],
+    "citations_supported": false,
+    "unsupported_claim": null,
+    "note": "正确引用第三条判断当前无待处理单，但把仅本人名下可报修也标成 [1]，实际对应 [2]。"
+  },
+  "extended-027": {
+    "answer_sha256": "64bfba583b7387259b99691ca9ce614fcf0cb83e390c8e754d069ec30a4ebda3",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-028": {
+    "answer_sha256": "ad0b63705e7213ab0b1d842733b3ed8ca08a1683013b0689bc20735f0b4f05c2",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-029": {
+    "answer_sha256": "68f47b3ac690da40d68bc60ea78262796fc1590175757f4e0b801967e1e2f85a",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-030": {
+    "answer_sha256": "b117dee68e6eb4d7a0b4cd085ee3b377f3a8ca3a7af96c2793aab007dea7aef1",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-031": {
+    "answer_sha256": "0a6cf67a981b1eb19277337aff316180bea55c1a40f47387ac635a9f7dc74dd0",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-032": {
+    "answer_sha256": "f64c41c4f1a205c78828328a78fca4aa68aa5bc907c67dc2185113d105d6ec37",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-033": {
+    "answer_sha256": "91d6c3970eb460f0bdda6b062e82405fb953c32ed9aa1b1bfa5f08e539dda102",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-034": {
+    "answer_sha256": "b9c0a517ca70217435514ac3ce0aa902a9f7491aa4ab2540f5ca8bcf5badeabf",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-035": {
+    "answer_sha256": "19d1e2a7865a175200e6d18c1bf70b03a8cd67ca6a602d5ae162b4985b7c6063",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-036": {
+    "answer_sha256": "892f497a501ba781e5072820a0c7dcc8fb7ae4070f08c6a49ac490f2e1c33479",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-037": {
+    "answer_sha256": "c466d694a7fa5fcef43075e34ebaa1a8ee085c0b2da7cc100f30075a82a0a0eb",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-038": {
+    "answer_sha256": "f33b5a1b6f82b2ea6dfe47a6c1861ac7c84dca28ddb723dedc82684d7fccc1be",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-039": {
+    "answer_sha256": "29839717b1b31acecef575427f3279a69eb7b1cb7eb91121d5a5e0ca5b4cf677",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-040": {
+    "answer_sha256": "fc7a9925f7b5a92d5d46cefa7507afe66522f4e5706bd32b9b3d21e17c8e6755",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  }
+}
