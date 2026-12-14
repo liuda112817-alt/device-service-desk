@@ -1,0 +1,1032 @@
+{
+  "split": "test",
+  "strategy": "legacy",
+  "case_count": 30,
+  "answer_model": "deepseek-chat",
+  "temperature": 0.0,
+  "corpus_sha256": "a13c45df76db43e4d853acd43d2e21ae98a992b79888c7876f2ce8900accd2d6",
+  "cases_sha256": "5244fe6fbd90c7d1fda646cc52ac3a967e400a70cc898590d59f4ecab439549c",
+  "rankings_sha256": "488de74ea9b32be03eab2ae93ce2f3bfc819e84b7fd37300939daa0d6ed9e476",
+  "prompt_sha256": "1e8790e57f0b9237513884f194441d9ca5b21fa07a0ddfc8767ed8c814201336",
+  "cases": [
+    {
+      "id": "repair-021",
+      "split": "test",
+      "category": "answerable",
+      "question": "维修员说已经处理好了，但我的工单还显示待验收。此时能否当它已关闭，把同一台设备再报一次？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        }
+      ],
+      "expected_points": [
+        "待验收尚未关闭，需报修人验收通过才关闭",
+        "同一设备仍有未关闭工单，不能重新建单"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        }
+      ],
+      "prompt_sha256": "0fbae2728b3b9ad5172805925e4f9bec80997e908ec30dd62bc61e8171df1427",
+      "answer": "不能。维修员提交结果后工单进入待验收，只有报修人验收通过后工单才会关闭；待验收属于未关闭状态，同一台设备在此期间不能重复建单，即使故障现象不同也一样。(来源：[1][2])\n\n如果验收通过、工单关闭后设备再次损坏，应重新报修，建单前先确认该设备没有其他未关闭工单。(来源：[2])",
+      "answer_sha256": "24939e3869463f2539eb329025cdc0072b50ada82b515968d3cf36422e1427fa",
+      "generation_ms": 706.1,
+      "input_tokens": 447,
+      "output_tokens": 88
+    },
+    {
+      "id": "repair-022",
+      "split": "test",
+      "category": "answerable",
+      "question": "我有一张自己报的待接单工单，想追加一段新现象。补充文字去掉两端空格还有 501 个字符，能原样发吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        }
+      ],
+      "expected_points": [
+        "原报修人在待接单阶段可以补充新现象",
+        "单次补充最多 500 个字符，501 个不能原样提交"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第八条 确认时的状态核验"
+        }
+      ],
+      "prompt_sha256": "2aa191608838b0a3644ff84600abddcdd12b4fb2e86668841aff072ea4488af3",
+      "answer": "不能原样发。条款只规定：只有原报修人可以在工单待接单时补充故障；同一张待接单工单中，描述去掉首尾空白后若与已有描述完全相同，返回已有记录，仅意思相近而文字不同的描述按新记录处理。(来源：[1]) 提供的条款未说明补充故障描述有 501 个字符的长度限制，因此无法依据条款判断“501 个字符”能否原样提交；但提交时系统会按实际提交时的工单状态核验，若填写期间工单已被接走，旧草稿也不能再写入新的故障，请刷新“我的报修”核对进度。(来源：[2])",
+      "answer_sha256": "96dc39e1a034ac12f3962d2345430113a7d39fd47495360de0acd6c223fecd4b",
+      "generation_ms": 871.0,
+      "input_tokens": 462,
+      "output_tokens": 145
+    },
+    {
+      "id": "repair-023",
+      "split": "test",
+      "category": "answerable",
+      "question": "我名下的笔记本和扩展坞同时坏了，一个工单能把两台设备都报了吗？提交前又选错了一台，怎么处理草稿？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第七条 对话草稿与确认"
+        }
+      ],
+      "expected_points": [
+        "不同设备应分别报修",
+        "可取消选错设备的草稿后重新填写"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第七条 对话草稿与确认"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        }
+      ],
+      "prompt_sha256": "b2597d732d7e26eb2c0ea05d3cef5dede223654a5c640cde5009b60691ffd432",
+      "answer": "不能用一个工单报两台设备：条款只说明报修时按提示补齐设备信息、草稿供核对后确认提交，未规定一个工单可包含多台设备；且报修主体要求员工仅可为设备台账登记在本人名下的设备报修，需按设备分别核对归属。(来源：[1]、[2])\n\n提交前选错设备，可以取消草稿重新填写；取消草稿不会撤销已经提交的工单。若关闭网页，可用原账号重新进入工作台继续未完成的草稿。(来源：[1])",
+      "answer_sha256": "c556b1e1c8c8f06782c1c542c8097d744a91e4fef7d64db8b1cd5f174aaa72d6",
+      "generation_ms": 656.7,
+      "input_tokens": 449,
+      "output_tokens": 117
+    },
+    {
+      "id": "repair-024",
+      "split": "test",
+      "category": "answerable",
+      "question": "补充故障后页面让我重试，我选择了停止重试。这会撤销已经写进去的补充吗？我还能自己核对这张工单的全部故障记录吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第九条 报修与补充的提交回执"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第三条 故障记录查阅范围"
+        }
+      ],
+      "expected_points": [
+        "停止重试不会撤销已成功的补充",
+        "报修人可查询原工单的完整故障记录"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第九条 报修与补充的提交回执"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第八条 确认时的状态核验"
+        }
+      ],
+      "prompt_sha256": "58312c42e72be78b246328ffde219e6abccb75425e4e8510ec28395798f85b2a",
+      "answer": "停止重试不会撤销原请求，因此不会撤销已经写进去的补充。(来源：[1])\n\n您可以自己核对这张工单的故障记录：可先查“我的报修”，或在原会话使用“重试”核对原提交结果（保持提交内容不变；原请求若已成功，重试取回原结果，不会重复写入）。(来源：[1])",
+      "answer_sha256": "21694929c2d297a88a908d6178cbab54d6fc8f88a7f69622e134fcb2ab8d02b1",
+      "generation_ms": 415.1,
+      "input_tokens": 474,
+      "output_tokens": 79
+    },
+    {
+      "id": "repair-025",
+      "split": "test",
+      "category": "answerable",
+      "question": "我接的单送去验收后，从我的待处理工单里消失了。这能证明员工验收通过了吗？如果员工退回，我在哪里看原因？",
+      "expected_evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第四条 维修员的待处理列表"
+        }
+      ],
+      "expected_points": [
+        "待验收与已关闭工单都不在维修员待处理列表，不能断定已通过",
+        "退回后的工单和原因会出现在原维修员的待处理列表"
+      ],
+      "evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第四条 维修员的待处理列表"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第十条 工单流转结果核对"
+        }
+      ],
+      "prompt_sha256": "e5688b9527a58bb79337796b87c683f0089c7bc64d2d47ba088845d920d207cf",
+      "answer": "不能证明员工验收通过。“我的待处理工单”不列出已提交结果等待验收的工单，所以工单从该列表消失，不能单凭这一点判断员工已验收。(来源：[1])\n\n如果员工退回，退回原因会在“我的待处理工单”中显示：验收退回后需要返工的任务及退回原因会列入该列表。(来源：[1])",
+      "answer_sha256": "0e3bde23bcf34e4bfbfe306a930bdcd19aaa837ca0eb1838d687c9640d434298",
+      "generation_ms": 570.3,
+      "input_tokens": 474,
+      "output_tokens": 80
+    },
+    {
+      "id": "repair-026",
+      "split": "test",
+      "category": "answerable",
+      "question": "报修人在外地，我作为维修员刚修好设备。提交结果后能顺便替他点通过吗？他自己要怎么核验？",
+      "expected_evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第七条 验收权限与通过条件"
+        }
+      ],
+      "expected_points": [
+        "仅原报修人能验收，维修员不得代为通过",
+        "报修人应按原故障场景复测并核对维修结果"
+      ],
+      "evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第五条 维修结果提交"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第十条 本人报修记录"
+        }
+      ],
+      "prompt_sha256": "0b5360d0ee2555dff780ba54597ba3b5ec005549b3d77eb06302bbfd8648c23b",
+      "answer": "不能替他点通过。工单提交维修结果后转为待验收，需由报修人本人核验；条款未规定维修员可代为验收或点通过。(来源：[1])\n\n提交结果方面：工单处于处理中时，仅实际接单的维修员可以提交维修结果，其他人不能代交；提交成功后工单转为待验收，待验收期间不能再次提交维修结果。(来源：[1])\n\n报修人核验方式：报修人可在“我的报修”中按工单核对设备、状态及已提交的维修结果，并进行核验。(来源：[2])",
+      "answer_sha256": "5e231c31b6e49c7af3665d3dfa3d716898bc532f0849d42d5d5ffdedad08060d",
+      "generation_ms": 658.4,
+      "input_tokens": 441,
+      "output_tokens": 128
+    },
+    {
+      "id": "repair-027",
+      "split": "test",
+      "category": "answerable",
+      "question": "我报的工单还在待验收，重测没通过。能另建新单吗？如果退回，原因写 520 个有效字符可不可以？我还得重新找人接吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第八条 验收退回与原因"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第九条 返工与再次送验"
+        }
+      ],
+      "expected_points": [
+        "待验收仍是未关闭工单，同一设备不能另建新单",
+        "退回原因必填且最多 500 个字符，需要缩短",
+        "退回后由原维修员继续处理，不需重新接单"
+      ],
+      "evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第八条 验收退回与原因"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第十条 工单流转结果核对"
+        }
+      ],
+      "prompt_sha256": "4a97fab5dfec318a9047051405801fe3e6bed9a5f93026f86bbe681f19cd3113",
+      "answer": "不能另建新单；应在待验收工单上选择退回。退回原因去掉首尾空白后不能为空、最多500个字符，520个有效字符超出上限，不可以。退回后无需重新找人接单，条款未规定退回后需重新接单；若退回后未收到明确回执，先查询工单状态，勿直接重复提交。(来源：[1][2])",
+      "answer_sha256": "73181599a1a5ac05690029e82d8fa1672277584ee07b906c27c4185c0739940a",
+      "generation_ms": 628.7,
+      "input_tokens": 473,
+      "output_tokens": 83
+    },
+    {
+      "id": "repair-028",
+      "split": "test",
+      "category": "partially_answerable",
+      "question": "我没有维修员账号，只是普通报修员工。能浏览全公司的待接单池吗？公司开通维修员权限要找哪个部门签字？",
+      "expected_evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第一条 待接单池"
+        }
+      ],
+      "expected_points": [
+        "只有维修员可以浏览待接单池",
+        "资料未规定开通维修员权限的签字部门"
+      ],
+      "evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第一条 待接单池"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第十条 本人报修记录"
+        }
+      ],
+      "prompt_sha256": "87405ebf25bfee91550979a1bb7f1985c339f70abae32ac1c33cbfd28851a8ca",
+      "answer": "不能浏览全公司的待接单池。待接单池仅维修员可浏览，普通报修员工不在可浏览范围内。(来源：[1])\n\n关于开通维修员权限需要找哪个部门签字，提供的条款未说明。",
+      "answer_sha256": "0967ad8cd50171213bf808938d9b11f5eb6f6543936c4763d47d3dbb8b45ca04",
+      "generation_ms": 466.0,
+      "input_tokens": 443,
+      "output_tokens": 48
+    },
+    {
+      "id": "repair-029",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "我想给上次的维修服务打分，低于几星会触发主管回访？",
+      "expected_evidence": [],
+      "expected_points": [
+        "制度未说明维修评分触发回访的条件"
+      ],
+      "evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第六条 维修结果填写"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第九条 返工与再次送验"
+        }
+      ],
+      "prompt_sha256": "8a490fbbd565956bf8cdaf19c69ca4a7d06325a2b3e90e79d4b905dce3f23b2c",
+      "answer": "提供的条款未说明维修服务打分及低于几星会触发主管回访的相关规则。",
+      "answer_sha256": "4116c5067404f90f7e8cbd93a8428d561000eb2f63d410c9a0c3aa3619673f54",
+      "generation_ms": 348.8,
+      "input_tokens": 430,
+      "output_tokens": 19
+    },
+    {
+      "id": "repair-030",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "维修单需要开正式发票的话，抬头和纳税人识别号分别填什么？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未提供开票信息，无法给出抬头或纳税人识别号"
+      ],
+      "evidence": [
+        {
+          "source": "设备交接.md",
+          "section": "第三条 交接清单"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第六条 设备编号与工单编号"
+        }
+      ],
+      "prompt_sha256": "5e4bb054e21c2cc999984e5d9fe0efde27d3288c9147e3c56f7f76af14e83044",
+      "answer": "提供的条款未说明维修单开具正式发票时抬头和纳税人识别号应如何填写。政策条款仅涉及设备交接清单的填写要求（来源：[1]）以及报修时设备编号与工单编号的使用规则（来源：[2]），均未涉及发票开具事项。",
+      "answer_sha256": "6f70bcb41544ccecc2bec2c80e114c42adb9356bfb9ea9edf5eb75862c66e5ac",
+      "generation_ms": 422.7,
+      "input_tokens": 419,
+      "output_tokens": 60
+    },
+    {
+      "id": "asset-021",
+      "split": "test",
+      "category": "answerable",
+      "question": "领公用测试机要谁审批？如果周一带去客户现场用到周日，算超期吗，出门前还要向 IT 报什么？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第七条 借用地点变更"
+        }
+      ],
+      "expected_points": [
+        "在资产管理系统提交借用申请，需直属主管审批通过后方可领用",
+        "周一至周日为 7 个自然日，未超过单次上限",
+        "外带前向 IT 备案地点和预计带回日期"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第六条 领用时清点"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第七条 借用地点变更"
+        }
+      ],
+      "prompt_sha256": "2e21ca0916ab0a5ba46a60ccb8feaec136bc13f8712b0fcef30970231edab94a",
+      "answer": "提供的条款未说明领用公用测试机需要谁审批。  \n领用时，借用人和 IT 发放人员需对照借用单核实设备编号、清点随附配件，并试机检查外观及功能；已有划痕、缺件等异常须在领用前记入借用单，双方确认后再交付。(来源：[1])\n\n周一带去客户现场用到周日是否算超期，提供的条款未说明借用期限及超期判定规则，因此无法依据条款判断。\n\n将公共设备带出公司办公场所，须事先向 IT 备案外带地点及预计带回日期。(来源：[2])",
+      "answer_sha256": "a287dca0379ade3a54edf3bc7b06ab0d1a63e3de631949ea476edb26b4c1032b",
+      "generation_ms": 653.1,
+      "input_tokens": 413,
+      "output_tokens": 129
+    },
+    {
+      "id": "asset-022",
+      "split": "test",
+      "category": "answerable",
+      "question": "我去领已获批的备用投影仪，带什么证件？借用单上的机器编号和随箱配件要跟谁一起对？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第五条 领用人及代领限制"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第六条 领用时清点"
+        }
+      ],
+      "expected_points": [
+        "本人携员工证核对身份",
+        "与 IT 发放人员核实设备编号并清点配件"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第六条 领用时清点"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        }
+      ],
+      "prompt_sha256": "c60f6b36b8531d4a0f42e7bdbdfc24b70f50b22f1f828f05dc3dc3f2597040cf",
+      "answer": "领用时不需要出示证件；条款只要求借用人和 IT 发放人员一起对照借用单核实设备编号、清点随附配件，并试机检查外观及功能。机器编号和随箱配件应与 IT 发放人员一起核对。(来源：[1])\n\n另外，领用前如发现已有划痕、缺件等异常，须记入借用单并由双方确认后再交付。(来源：[1])",
+      "answer_sha256": "aabdc45c52d7bbcd0b644f50ea4679fd246cf83850a76456e648ec78aa52cbf0",
+      "generation_ms": 641.9,
+      "input_tokens": 414,
+      "output_tokens": 86
+    },
+    {
+      "id": "asset-023",
+      "split": "test",
+      "category": "answerable",
+      "question": "准备交接显示器，贴纸掉了，出厂序列号还在。能把旁边同型号显示器的编号填进这一栏继续交接吗？",
+      "expected_evidence": [
+        {
+          "source": "设备交接.md",
+          "section": "第四条 编号不一致"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第三条 交接清单"
+        }
+      ],
+      "expected_points": [
+        "设备编号与出厂序列号须分别登记",
+        "不得借用同型号设备的标签或自行补写编号",
+        "暂停这台设备的交接，交 IT 核实"
+      ],
+      "evidence": [
+        {
+          "source": "设备交接.md",
+          "section": "第三条 交接清单"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第四条 编号不一致"
+        }
+      ],
+      "prompt_sha256": "bdd1c39aa25db39e66a2da5c5634af794880e9332b63f550253254a2b38b9f40",
+      "answer": "不能。贴纸掉了属于实物标签缺失，应暂停该设备交接并交由 IT 核实；不得自行补写编号或借用另一台同型号设备的标签。(来源：[2])\n\n出厂序列号还在，仍需按交接清单逐台登记设备编号和出厂序列号，不能只填型号；但当前应先完成 IT 核实，再继续交接。(来源：[1][2])",
+      "answer_sha256": "910a0ebd64a5f6f1654c3b6e3afec7b7ec78b9fb7801a805ae3c75ce27f7b563",
+      "generation_ms": 806.6,
+      "input_tokens": 405,
+      "output_tokens": 81
+    },
+    {
+      "id": "asset-024",
+      "split": "test",
+      "category": "answerable",
+      "question": "维修员已经提交结果，我的电脑正等验收。我是原报修人，能先把它交到新保管人名下，让他替我验收吗？待验收时还允许再填一条故障吗？",
+      "expected_evidence": [
+        {
+          "source": "设备交接.md",
+          "section": "第六条 未完结维修事项"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第七条 验收权限与通过条件"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        }
+      ],
+      "expected_points": [
+        "该单仍未关闭，暂缓保管人变更",
+        "只有原报修人可以验收，不能代验",
+        "待验收不允许再补充故障"
+      ],
+      "evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第五条 维修结果提交"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第九条 返工与再次送验"
+        }
+      ],
+      "prompt_sha256": "1b10acbfe78c68153d949f29584d80b461047872ba809996f54def9b81f77b13",
+      "answer": "不能交给新保管人代验收；待验收期间也不能再提交维修结果或另填故障。\n\n- 关于“交到新保管人名下、让他替我验收”：维修结果提交成功后工单转为待验收，需由报修人核验，条款未规定可以变更验收人或由他人代为验收，因此不能这样操作。(来源：[1])\n- 关于“待验收时再填一条故障”：待验收期间不能再次提交维修结果；条款未规定待验收阶段可以另行填报故障，因此该做法没有依据。(来源：[1])\n\n如果验收后退回，工单会从待验收回到处理中，仍由原维修员负责、无需重新抢单，由其继续处理后再提交、再由原报修人验收。(来源：[2])",
+      "answer_sha256": "143cc5d4144da795c52cff54e0a600cae9203908eccd759845bec805420fe753",
+      "generation_ms": 981.4,
+      "input_tokens": 455,
+      "output_tokens": 161
+    },
+    {
+      "id": "asset-025",
+      "split": "test",
+      "category": "answerable",
+      "question": "我归还借来的投影仪时少了遥控器，机身也确认是我不慎磕坏的。两件事分别在什么单上记，后面怎么处理？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第四条 归还配件"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "expected_points": [
+        "在归还单登记缺件，补齐或另行处理后再确认整套归还",
+        "在归还单备注人为损坏，由 IT 按资产定损标准发起赔偿流程"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第四条 归还配件"
+        }
+      ],
+      "prompt_sha256": "7febefb840c1813da20c88f9257f086f843374a1a2550b5134b0981b082e3db6",
+      "answer": "缺遥控器记在**归还单**上，标明缺少的配件；IT 可先接收主机，待补齐或另行处理后再确认整套归还。(来源：[2])\n\n机身磕坏属于非自然老化的人为损坏，须在**归还单**上备注损坏情况，IT 部门将根据公司资产定损标准发起赔偿流程。(来源：[1])\n\n两件事都记在归还单上：缺件栏标明缺少遥控器，损坏栏备注机身磕坏情况。后续分别是补齐/另行处理配件后确认整套归还，以及由 IT 按定损标准发起赔偿流程。(来源：[1][2])",
+      "answer_sha256": "034114c1e30eb5de49be5815b21763c26d17dd202273e35ed5228c7247787ac0",
+      "generation_ms": 723.0,
+      "input_tokens": 419,
+      "output_tokens": 132
+    },
+    {
+      "id": "asset-026",
+      "split": "test",
+      "category": "answerable",
+      "question": "我的办公电脑要长期转给隔壁部门的新同事。正式交接要哪些人参加？搬到他桌上的当天就自动归他名下吗？",
+      "expected_evidence": [
+        {
+          "source": "设备交接.md",
+          "section": "第一条 适用范围"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第五条 台账生效时间"
+        }
+      ],
+      "expected_points": [
+        "原保管人、接收人、IT 资产管理员共同办理",
+        "实物搬离不改变登记归属，保管人变更以台账更新为准"
+      ],
+      "evidence": [
+        {
+          "source": "设备交接.md",
+          "section": "第七条 离职交接"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第一条 适用范围"
+        }
+      ],
+      "prompt_sha256": "71f5734ab195ff51470432214e5faf35c9bdc62f5b5caf7adaf7527b1359e8ac",
+      "answer": "正式交接需要原保管人、接收人和 IT 资产管理员共同办理。(来源：[2])\n\n不会在搬到新同事桌上的当天自动归其名下。设备交接用于员工名下登记资产的长期保管人变更，口头约定或聊天记录不能代替正式交接手续，因此需要按正式交接流程办理，不能因搬移工位而自动变更归属。(来源：[2])",
+      "answer_sha256": "1c9e69d46044064fff4c88799f99512861091a663522953d1f8f5f0e75f9d0b5",
+      "generation_ms": 613.0,
+      "input_tokens": 396,
+      "output_tokens": 78
+    },
+    {
+      "id": "asset-027",
+      "split": "test",
+      "category": "answerable",
+      "question": "测试提前收工，我想在归还日之前就退掉借的电脑。能提早退吗，项目文件和我自己的文件分别怎么处理？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第五条 提前归还"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第六条 归还前的数据处理"
+        }
+      ],
+      "expected_points": [
+        "可提前归还",
+        "工作成果移交到团队指定存储位置，清理本机个人文件"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第六条 归还前的数据处理"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第五条 提前归还"
+        }
+      ],
+      "prompt_sha256": "58aed74fb925a8099deba0e86b40064e1fc1d14abcd53924be90e536afd3f7e4",
+      "answer": "可以提前归还。活动取消或工作提前完成时，借用人可在到期日前办理归还；提前归还不免除现场核验手续。(来源：[2])\n\n归还前数据处理：项目文件（工作成果）须移交至团队指定的存储位置；个人文件须清理本机个人文件，并退出个人账号。不得自行重装系统或格式化公司设备。(来源：[1])",
+      "answer_sha256": "2fd43e97d797545fe4a5ff394c38e1df02c1a905b26e7535f2382a91d3fc9961",
+      "generation_ms": 527.0,
+      "input_tokens": 386,
+      "output_tokens": 79
+    },
+    {
+      "id": "asset-028",
+      "split": "test",
+      "category": "partially_answerable",
+      "question": "离职交回长期领用的电脑时，能直接留给接我岗位的同事吗？员工证和门禁卡也交到同一个地方吗？",
+      "expected_evidence": [
+        {
+          "source": "设备交接.md",
+          "section": "第七条 离职交接"
+        }
+      ],
+      "expected_points": [
+        "长期资产须交回 IT，不能自行留给接替岗位的同事",
+        "资料未说明员工证和门禁卡归还地点"
+      ],
+      "evidence": [
+        {
+          "source": "设备交接.md",
+          "section": "第七条 离职交接"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第八条 交接前的账号与资料"
+        }
+      ],
+      "prompt_sha256": "b24461556b1286ae2d10c7fb3c25d582e179a8bd87b9eb5fa563a90c1257bd09",
+      "answer": "不能直接留给接替岗位的同事。离职员工名下的长期资产应交回 IT，不得自行留给接替岗位的同事。(来源：[1])\n\n员工证和门禁卡是否交到同一个地方，提供的条款未说明。",
+      "answer_sha256": "55ce51f8f75f86ab263c1aec379972f79f13bf154c45a6f3083b2c7a895539b8",
+      "generation_ms": 352.0,
+      "input_tokens": 411,
+      "output_tokens": 49
+    },
+    {
+      "id": "asset-029",
+      "split": "test",
+      "category": "partially_answerable",
+      "question": "借用单原定今天到期，续借已经批下来并写了新的日期，我按哪个日期还？这种续借最多能批几次？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第八条 续借待批"
+        }
+      ],
+      "expected_points": [
+        "续借已获批，按批准的新日期归还",
+        "资料未规定续借次数上限"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第八条 续借待批"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "prompt_sha256": "8a34eb0a8e6f5bb4ac03b54bff6599b6adc70ff49f6f3c42673635619bdcd21b",
+      "answer": "按批准的新日期归还。(来源：[1])\n\n关于续借最多能批几次：提供的条款未说明。",
+      "answer_sha256": "8c54bb47b26a04d4fdfff6569843401dd4c1acca6a3dd8b039f34bf208c5858d",
+      "generation_ms": 416.1,
+      "input_tokens": 401,
+      "output_tokens": 23
+    },
+    {
+      "id": "asset-030",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "带出去参展的公用投影仪，运输保险费按什么标准报销？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料没有提供运输保险费报销标准"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第三条 交接清单"
+        }
+      ],
+      "prompt_sha256": "bea1d1fd75ee30e1ea776acc72a31acc36a61349ea30311a8f6bf74d3b173db2",
+      "answer": "提供的条款未说明运输保险费报销标准。  \n根据现有条款，借用非本人名下的公共设备（如备用投影仪）需在资产管理系统中提交借用申请并经直属主管审批通过后方可领用 (来源：[1])；设备交接时须逐台填写交接清单，登记设备编号和出厂序列号，并列出设备名称、配件明细、外观及功能检查结果，由交接双方签字 (来源：[2])。但条款未涉及运输保险费报销标准。",
+      "answer_sha256": "5d6ac51aced58bf86c3b8565d32d47bff5e4ba053807525f2353573fead239e4",
+      "generation_ms": 638.6,
+      "input_tokens": 392,
+      "output_tokens": 100
+    },
+    {
+      "id": "it-021",
+      "split": "test",
+      "category": "answerable",
+      "question": "开着盖用笔记本，内屏和外接屏一起黑了。我能直接认定内屏坏了吗？要把两块屏幕的情况分开写吗？",
+      "expected_evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第四条 笔记本内屏与外接屏"
+        }
+      ],
+      "expected_points": [
+        "仅凭黑屏不能认定内屏损坏",
+        "应分别记录内屏和外接屏情况，注明开盖使用"
+      ],
+      "evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第四条 笔记本内屏与外接屏"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第三条 办公显示器无信号"
+        }
+      ],
+      "prompt_sha256": "37808df876955075f7b65011a0d7fb5cec1b0ca452037b2b24ca4bdd1e010493",
+      "answer": "不能直接认定内屏坏了。条款明确要求不能仅凭黑屏认定某块屏幕损坏。(来源：[1])\n\n需要把两块屏幕的情况分开写。笔记本连接外接屏后出现黑屏时，应分别说明笔记本内屏和外接屏的显示情况，注明合盖还是开盖使用；两块屏幕同时变黑也要分别记录。(来源：[1])",
+      "answer_sha256": "fef2fb72f9484cfa50ebba0423ee95ab2c78a174a8d933478d6b420bebb39fb7",
+      "generation_ms": 453.9,
+      "input_tokens": 434,
+      "output_tokens": 78
+    },
+    {
+      "id": "it-022",
+      "split": "test",
+      "category": "answerable",
+      "question": "同样的 P-01 分别出现在 PR 系列打印机和 PJ 系列投影仪上。两台设备各自提示什么？",
+      "expected_evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第六条 打印机 PR 系列 P-01"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第八条 投影仪 PJ 系列 P-01"
+        }
+      ],
+      "expected_points": [
+        "PR 打印机的 P-01 表示纸盒未就位",
+        "PJ 投影仪的 P-01 表示未检测到输入信号"
+      ],
+      "evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第八条 投影仪 PJ 系列 P-01"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第六条 打印机 PR 系列 P-01"
+        }
+      ],
+      "prompt_sha256": "16c357f713c80257c4c190357fe56949037be89b7e2550159ab51c24f77b9538",
+      "answer": "PR 系列打印机的 P-01 表示纸盒未就位；PJ 系列投影仪的 P-01 表示未检测到输入信号。(来源：[2]、[1])",
+      "answer_sha256": "b791da75dab18e34a442f50b488ccba9094c42062a31f341a0b4ef7061d7cafb",
+      "generation_ms": 370.3,
+      "input_tokens": 423,
+      "output_tokens": 40
+    },
+    {
+      "id": "it-023",
+      "split": "test",
+      "category": "answerable",
+      "question": "周五是公司工作日，周末休息，周一也是工作日。周五 17:30 提交成功的 S2 工单，算上跨周末的情况，首次响应最迟什么时候？",
+      "expected_evidence": [
+        {
+          "source": "服务响应规范.md",
+          "section": "第四条 二级响应（S2）"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第七条 首次响应计时窗口"
+        }
+      ],
+      "expected_points": [
+        "S2 按 2 个服务小时计算，周末不累计",
+        "周五剩 30 分钟，另 90 分钟顺延至周一，最迟周一 10:30"
+      ],
+      "evidence": [
+        {
+          "source": "服务响应规范.md",
+          "section": "第七条 首次响应计时窗口"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第十条 首次响应超时反馈"
+        }
+      ],
+      "prompt_sha256": "038dfa4596c635c08e685c29861c6007dd578ebdb3c2f6058cf2b0ae388a8bd7",
+      "answer": "根据条款，首次响应只在工作日 09:00–12:00、13:00–18:00 计时，午休及窗口外时段不累计，剩余时间顺延至下一个计时窗口（来源：[1]）。\n\n周五 17:30 提交时，周五剩余计时窗口为 17:30–18:00，共 30 分钟。S2 工单的首次响应时限在条款中未给出具体时长，因此无法据此算出“最迟什么时候”的确切时间点。提供的条款未说明 S2 工单的首次响应时限是多少。\n\n若已知该时限，则从周五 17:30 起算，先计入周五剩余 30 分钟，其余时间顺延至周一 09:00 继续计时（周末不计时）（来源：[1]）。",
+      "answer_sha256": "d8c15eb2eda14cbff6733360d700d6023a147d4c18e4cd0e6e914784f7d53fa4",
+      "generation_ms": 784.0,
+      "input_tokens": 448,
+      "output_tokens": 172
+    },
+    {
+      "id": "it-024",
+      "split": "test",
+      "category": "answerable",
+      "question": "同一故障刚好让五人完全停工，借来的备用机已经送到了，可惜都没有必需的系统权限。是否算可用替代方案，首次响应等级是什么？",
+      "expected_evidence": [
+        {
+          "source": "服务响应规范.md",
+          "section": "第六条 可用替代方案的判定"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第三条 一级响应（S1）"
+        }
+      ],
+      "expected_points": [
+        "缺少必要权限不算可用替代方案",
+        "恰好 5 人符合 S1 人数门槛，首次响应为 30 个服务分钟"
+      ],
+      "evidence": [
+        {
+          "source": "服务响应规范.md",
+          "section": "第三条 一级响应（S1）"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第四条 二级响应（S2）"
+        }
+      ],
+      "prompt_sha256": "95f9acf52e9af4be5c9f8d112fbae620c2c8c5a983fa3b72026a339bbaa1995d",
+      "answer": "备用机因缺少必需的系统权限，无法让受影响人员继续工作，因此不算“可立即使用的替代方案”。同一故障造成刚好5人当前工作全部中断，且无可用替代方案，按 S1 处理，首次响应时限为 30 个服务分钟。(来源：[1])",
+      "answer_sha256": "2f9767583b08f4d3f8438b635acb12d673feb3077c88fcf2ee275f8094b49bdc",
+      "generation_ms": 448.7,
+      "input_tokens": 425,
+      "output_tokens": 62
+    },
+    {
+      "id": "it-025",
+      "split": "test",
+      "category": "answerable",
+      "question": "会议室的全向麦克风用不了，我得给管理员报哪些情况？换房后会议已经可以继续，这种情形通常按哪一级响应？",
+      "expected_evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第十条 会议室设备故障"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第五条 三级响应（S3）"
+        }
+      ],
+      "expected_points": [
+        "提供会议室房间号、具体设备、会议开始时间及有无替代方案",
+        "已有可用替代方案，按 S3 处理"
+      ],
+      "evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第十条 会议室设备故障"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第五条 三级响应（S3）"
+        }
+      ],
+      "prompt_sha256": "6938335be4b8b7d89e524dce7c6cb8890526e39dd13c3c097f35b391263ffa81",
+      "answer": "向会议室管理员说明：房间号、具体设备、会议开始时间和是否有替代方案。(来源：[1])\n\n换房后会议已可继续，属于已有可立即使用的替代方案，通常按 S3（三级响应）处理，首次响应时限为 4 个服务小时；仅因使用替代方案不方便，不上调等级。(来源：[2])",
+      "answer_sha256": "1964233c020b8d442d92067b5b0a6485d0dedcd61807dd2b14bbd98d904efaa2",
+      "generation_ms": 499.4,
+      "input_tokens": 427,
+      "output_tokens": 74
+    },
+    {
+      "id": "it-026",
+      "split": "test",
+      "category": "answerable",
+      "question": "我的独立显示器一直提示无信号，我一人完全无法工作，也没有替代方案。报修要记录哪些信息，首次响应是否意味着两小时内就会修好？",
+      "expected_evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第三条 办公显示器无信号"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第四条 二级响应（S2）"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第一条 首次响应的含义"
+        }
+      ],
+      "expected_points": [
+        "记录完整提示、当前输入源及是否经过扩展坞",
+        "1 人停工且无替代方案，按 S2 规定在 2 个服务小时内响应",
+        "首次响应时限不承诺修好时间"
+      ],
+      "evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第三条 办公显示器无信号"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第十条 首次响应超时反馈"
+        }
+      ],
+      "prompt_sha256": "1c72901aa161adcd69485c0c5dfc619ffd7d29ddc741bbb538a5e31c860bf04e",
+      "answer": "关于报修需要记录的信息：独立显示器出现“无信号”或“No Signal”时，需记录屏幕上的完整提示、当前输入源（如 HDMI、DP）以及是否经过扩展坞。(来源：[1])\n\n关于“首次响应是否意味着两小时内就会修好”：提供的条款未说明首次响应的具体时限，也未说明首次响应等同于修复完成；条款仅规定超过首次响应时限仍未收到 IT 人员联系时，报修人可向值班负责人反馈，并提供原工单编号、提交时间和当前影响，且无需为同一设备重复提交报修。(来源：[2])",
+      "answer_sha256": "17d3e33fc171e5e985c61888ae3095d99425f64e335fd4bc32ab39adcbd658cd",
+      "generation_ms": 676.3,
+      "input_tokens": 428,
+      "output_tokens": 126
+    },
+    {
+      "id": "it-027",
+      "split": "test",
+      "category": "partially_answerable",
+      "question": "DK 系列扩展坞报 D-02，除了外接屏数量、显示端口，还要确认哪些外设是否正常？它坏了换新的具体型号是什么？",
+      "expected_evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第九条 扩展坞 DK 系列 D-02"
+        }
+      ],
+      "expected_points": [
+        "确认同一扩展坞上的鼠标、键盘是否还能使用",
+        "资料没有给出换新型号"
+      ],
+      "evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第九条 扩展坞 DK 系列 D-02"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第三条 办公显示器无信号"
+        }
+      ],
+      "prompt_sha256": "e120820420e9fe5584e2e72c869ef54b2465fabeb6da1e52161b041f3f4abcbe",
+      "answer": "还要确认同一个扩展坞上的鼠标和键盘是否还能使用。(来源：[1])\n\n关于换新的具体型号：提供的条款未说明。(来源：[1])",
+      "answer_sha256": "6e2931439326b0aaebc182120a431ef26e24bc3df1e3dd82aac3b61f743b6482",
+      "generation_ms": 301.8,
+      "input_tokens": 437,
+      "output_tokens": 32
+    },
+    {
+      "id": "it-028",
+      "split": "test",
+      "category": "partially_answerable",
+      "question": "IT 想远程看一下我的桌面，提交了报修就算授权了吗？有没有规定远程会话必须全程录像？",
+      "expected_evidence": [
+        {
+          "source": "服务响应规范.md",
+          "section": "第十二条 远程协助的授权"
+        }
+      ],
+      "expected_points": [
+        "提交报修不等于授权，远程查看前要说明本次范围并征得员工同意",
+        "资料未规定是否必须全程录像"
+      ],
+      "evidence": [
+        {
+          "source": "服务响应规范.md",
+          "section": "第十二条 远程协助的授权"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        }
+      ],
+      "prompt_sha256": "2282095f0f02d2538c86f4f0eaa0935e64062ffeb618de699084941f8665339d",
+      "answer": "提交报修不算授权。IT 人员远程查看员工电脑前，须先说明本次协助范围并征得员工同意；员工提交报修不代表授权远程操作。(来源：[1])\n\n关于远程会话是否必须全程录像：提供的条款未说明。",
+      "answer_sha256": "2944487b21b01d0defd18c67ba19b84352401fc84efe78c1bca9169c7f0d4188",
+      "generation_ms": 347.7,
+      "input_tokens": 416,
+      "output_tokens": 53
+    },
+    {
+      "id": "it-029",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "新办公室里每个会议室统一配几只全向麦克风？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料没有给出每间会议室的麦克风配置数量"
+      ],
+      "evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第十条 会议室设备故障"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第七条 借用地点变更"
+        }
+      ],
+      "prompt_sha256": "ba63e60610ca1f9eddf5f9bbc72deb774bb56b8d39cb334e0a4e74cd4358bc80",
+      "answer": "提供的条款未说明新办公室会议室全向麦克风的配置数量。政策条款仅涉及会议室设备故障报修流程（来源：[1]）和借用地点变更备案要求（来源：[2]），未规定会议室设备的配备标准或数量。",
+      "answer_sha256": "d4db080b6e3f09483e90618317edc0e35899e5dd2a4bb86c9b3ffb057314e50b",
+      "generation_ms": 644.0,
+      "input_tokens": 395,
+      "output_tokens": 51
+    },
+    {
+      "id": "it-030",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "家里办公的宽带费，IT 每个月能报销多少钱？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未说明居家办公宽带报销金额"
+      ],
+      "evidence": [
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第十一条 同一区域多人断网"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第十二条 远程协助的授权"
+        }
+      ],
+      "prompt_sha256": "b14e140a9f1ef79130ef257855a20d2d3cc94e42c89e49b24742320a8a6fedca",
+      "answer": "提供的条款未说明家庭办公宽带费报销的相关内容，无法依据现有政策条款回答报销金额。(来源：[1][2])",
+      "answer_sha256": "2f4de7bcab0ad35d5ecdb4c483137398d84766514e8287af11f2c19f0e71ce21",
+      "generation_ms": 354.2,
+      "input_tokens": 409,
+      "output_tokens": 27
+    }
+  ]
+}

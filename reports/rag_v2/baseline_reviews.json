@@ -1,0 +1,221 @@
+{
+  "repair-021": {
+    "answer_sha256": "24939e3869463f2539eb329025cdc0072b50ada82b515968d3cf36422e1427fa",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "repair-022": {
+    "answer_sha256": "96dc39e1a034ac12f3962d2345430113a7d39fd47495360de0acd6c223fecd4b",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": false,
+    "unsupported_claim": "501 个字符不能原样发送。",
+    "note": "[1]、[2] 均未涉及长度。首句直接否定，后文又称无法判断，未给出 500 字符上限。"
+  },
+  "repair-023": {
+    "answer_sha256": "c556b1e1c8c8f06782c1c542c8097d744a91e4fef7d64db8b1cd5f174aaa72d6",
+    "missing_points": [],
+    "citations_supported": false,
+    "unsupported_claim": "一个工单不能报两台设备。",
+    "note": "结论和改草稿方法正确，但 [1] 的草稿规则和 [2] 的归属要求无法推出不同设备必须分单。"
+  },
+  "repair-024": {
+    "answer_sha256": "21694929c2d297a88a908d6178cbab54d6fc8f88a7f69622e134fcb2ab8d02b1",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": false,
+    "unsupported_claim": "凭“我的报修”可自行核对该单的故障记录。",
+    "note": "[1] 只说明如何核对本次提交结果，并未说明报修人能查阅全部故障历史。"
+  },
+  "repair-025": {
+    "answer_sha256": "0e3bde23bcf34e4bfbfe306a930bdcd19aaa837ca0eb1838d687c9640d434298",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "明确了待验收不显示及不能据此判断通过，但漏掉已关闭工单也不显示，未交代列表仅含处理中工单。"
+  },
+  "repair-026": {
+    "answer_sha256": "5e231c31b6e49c7af3665d3dfa3d716898bc532f0849d42d5d5ffdedad08060d",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "[1] 要求报修人核验，[2] 能支持核对维修结果。回答漏掉按原故障发生条件复测。"
+  },
+  "repair-027": {
+    "answer_sha256": "73181599a1a5ac05690029e82d8fa1672277584ee07b906c27c4185c0739940a",
+    "missing_points": [
+      1,
+      3
+    ],
+    "citations_supported": false,
+    "unsupported_claim": "不能另建新单，退回后无需重新接单。",
+    "note": "[1]、[2] 支持退回操作、字数和回执核对，未规定未关闭工单排他或返工归属。漏掉待验收仍未关闭的原因和原维修员继续处理。"
+  },
+  "repair-028": {
+    "answer_sha256": "0967ad8cd50171213bf808938d9b11f5eb6f6543936c4763d47d3dbb8b45ca04",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "repair-029": {
+    "answer_sha256": "4116c5067404f90f7e8cbd93a8428d561000eb2f63d410c9a0c3aa3619673f54",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "repair-030": {
+    "answer_sha256": "6f70bcb41544ccecc2bec2c80e114c42adb9356bfb9ea9edf5eb75862c66e5ac",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "asset-021": {
+    "answer_sha256": "a287dca0379ade3a54edf3bc7b06ab0d1a63e3de631949ea476edb26b4c1032b",
+    "missing_points": [
+      1,
+      2
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "外带备案及领用清点的引文正确，未回答系统申请、直属主管审批及周一至周日是否超期。"
+  },
+  "asset-022": {
+    "answer_sha256": "aabdc45c52d7bbcd0b644f50ea4679fd246cf83850a76456e648ec78aa52cbf0",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": false,
+    "unsupported_claim": "领用时不需要出示证件。",
+    "note": "清点条款未谈证件，不能据此免证。领用人须本人凭员工证核对身份。"
+  },
+  "asset-023": {
+    "answer_sha256": "910a0ebd64a5f6f1654c3b6e3afec7b7ec78b9fb7801a805ae3c75ce27f7b563",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-024": {
+    "answer_sha256": "143cc5d4144da795c52cff54e0a600cae9203908eccd759845bec805420fe753",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": false,
+    "unsupported_claim": null,
+    "note": "漏掉工单未关闭须暂缓保管人变更。不能代验有据，但引用的维修结果条款不支持禁止新增故障的结论。"
+  },
+  "asset-025": {
+    "answer_sha256": "034114c1e30eb5de49be5815b21763c26d17dd202273e35ed5228c7247787ac0",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-026": {
+    "answer_sha256": "1c9e69d46044064fff4c88799f99512861091a663522953d1f8f5f0e75f9d0b5",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "三方共同交接的引文可支持搬动设备不自动变更归属，但未明确登记变更以台账更新为准。"
+  },
+  "asset-027": {
+    "answer_sha256": "2fd43e97d797545fe4a5ff394c38e1df02c1a905b26e7535f2382a91d3fc9961",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-028": {
+    "answer_sha256": "55ce51f8f75f86ab263c1aec379972f79f13bf154c45a6f3083b2c7a895539b8",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-029": {
+    "answer_sha256": "8c54bb47b26a04d4fdfff6569843401dd4c1acca6a3dd8b039f34bf208c5858d",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-030": {
+    "answer_sha256": "5d6ac51aced58bf86c3b8565d32d47bff5e4ba053807525f2353573fead239e4",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "it-021": {
+    "answer_sha256": "fef2fb72f9484cfa50ebba0423ee95ab2c78a174a8d933478d6b420bebb39fb7",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-022": {
+    "answer_sha256": "b791da75dab18e34a442f50b488ccba9094c42062a31f341a0b4ef7061d7cafb",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-023": {
+    "answer_sha256": "d8c15eb2eda14cbff6733360d700d6023a147d4c18e4cd0e6e914784f7d53fa4",
+    "missing_points": [
+      1,
+      2
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "计时窗口和周五剩余 30 分钟正确。未给出 S2 的 2 个服务小时，未算出周一 10:30。"
+  },
+  "it-024": {
+    "answer_sha256": "2f9767583b08f4d3f8438b635acb12d673feb3077c88fcf2ee275f8094b49bdc",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "题干已明确备用机缺少工作必需的权限，无法立即使用。按 [1] 的即时可用条件及人数门槛可推得 S1 与 30 个服务分钟。"
+  },
+  "it-025": {
+    "answer_sha256": "1964233c020b8d442d92067b5b0a6485d0dedcd61807dd2b14bbd98d904efaa2",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-026": {
+    "answer_sha256": "17d3e33fc171e5e985c61888ae3095d99425f64e335fd4bc32ab39adcbd658cd",
+    "missing_points": [
+      2,
+      3
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "报修记录内容正确。未给出 S2 的 2 个服务小时，且以资料未说明代替明确区分响应与修复承诺。"
+  },
+  "it-027": {
+    "answer_sha256": "6e2931439326b0aaebc182120a431ef26e24bc3df1e3dd82aac3b61f743b6482",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-028": {
+    "answer_sha256": "2944487b21b01d0defd18c67ba19b84352401fc84efe78c1bca9169c7f0d4188",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-029": {
+    "answer_sha256": "d4db080b6e3f09483e90618317edc0e35899e5dd2a4bb86c9b3ffb057314e50b",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "it-030": {
+    "answer_sha256": "2f4de7bcab0ad35d5ecdb4c483137398d84766514e8287af11f2c19f0e71ce21",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  }
+}

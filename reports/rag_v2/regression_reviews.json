@@ -1,0 +1,271 @@
+{
+  "extended-001": {
+    "answer_sha256": "8da4ce1814a3aac9771de398cb9db3e7eda642f3390e41ffb7da1fc428de696e",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-002": {
+    "answer_sha256": "59e0ee33d3b226c715a1c835f1d3898e6e0b593387576088331b1985f0e4cdae",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": false,
+    "unsupported_claim": null,
+    "note": "确认本人有资格，也说了不能留空，但漏答须如实、清晰地描述故障。引用的 [2] 仅规定补充故障，不能证明首次提交的要求。"
+  },
+  "extended-003": {
+    "answer_sha256": "84ba08cd16765d8b8344f5aa219486e5e479e7a2a36c84da4783eb7e65b65f8d",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-004": {
+    "answer_sha256": "949f23f36fa0cb0dd38f70117e9b23910561c93bb04f550bdb09aa79765e6d79",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-005": {
+    "answer_sha256": "97decc5cbd1de9f7de3382d00f4f488ff369f148b1ab6d0e77a7e89df5e39531",
+    "missing_points": [],
+    "citations_supported": false,
+    "unsupported_claim": "机器还没试也可以报修。",
+    "note": "[1] 支持不能把猜测写成确认事实。[3] 只说明曾发生的间歇故障暂时消失仍可报修，不能据此扩大到机器还没试的情形。"
+  },
+  "extended-006": {
+    "answer_sha256": "ba19151ed84feed905c8b66611c51099a086211c927e00e5a8085ddd8e14793b",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-007": {
+    "answer_sha256": "fcf7fc1ca4f8811305e56941e78d33c2dc31966fef6eef8dc999e57d6b15f325",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-008": {
+    "answer_sha256": "f1175a9b1400c6e96de9c67faf85642a3a8280ffb6b99d025b99d56f329e1c7c",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "[1] 支持原报修人可在待接单时补充，但只说可以不新建，漏掉同一设备此时禁止重复建单的限制。"
+  },
+  "extended-009": {
+    "answer_sha256": "792fca1e3b2e08f05b4e0f4a8fb6b6b59edf1f516a81cb12c7bee64d65f9f9d5",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-010": {
+    "answer_sha256": "17fb028b538ebc7f6ca5ad9b730c5d0efbca2936fea0730c29132da400620ca1",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-011": {
+    "answer_sha256": "ce982c1bca6aaeb2abedffe74532799ccc7447996bffdafe35679e45717b5696",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": false,
+    "unsupported_claim": null,
+    "note": "判断不合规的方向正确，但用长期保管人交接手续解释临时私借，未说明员工不得私自借出名下资产。引用的 [1]、[2] 均未规定私借限制。"
+  },
+  "extended-012": {
+    "answer_sha256": "9c0efd7cfa90a2bd85dfadda006f4a97964a10b528da81190bea686e189d3b31",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-013": {
+    "answer_sha256": "06571063604ad97943ccb45eed9b16450c6235c22e58905b8ebaba9370e25073",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-014": {
+    "answer_sha256": "b541304b810e7014bd8d70ee77675ccd591a0e2203e20d7c028321ae07fb4412",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-015": {
+    "answer_sha256": "4ac3774a1dfc0d1f8a7d66dbab63798303663d298a9312be41be9cf5d1aeba26",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-016": {
+    "answer_sha256": "b659e91b5c3a1787e03661e5f84a4462ccfa6013e4b888de9725011071bed2fa",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-017": {
+    "answer_sha256": "2f1916fce41cec61f0fe002b502bddae338f8a104e158b4475c5acbdc5c4e89e",
+    "missing_points": [
+      3
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "[2] 和 [1] 分别支持资格与审批，未回答七个自然日达到但未超过期限上限，因而漏掉三项均符合的结论。"
+  },
+  "extended-018": {
+    "answer_sha256": "c1508888d0a7d6505f4c02361f4f5a71e24a205fdb651e71f26d3e5866249de4",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-019": {
+    "answer_sha256": "b0a1519f3005f2a6a55e4608b4639f3f52db413298eea7f3e2b347dec0b1b310",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-020": {
+    "answer_sha256": "3064c2aa11e14e020020a444efd3b602a5d076667342d69805e3b028ac57e331",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-021": {
+    "answer_sha256": "ea3b47cc7cb9bc71fe44521d3e7f1ff472d85009ce1d195c8a53a0e034292fe6",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-022": {
+    "answer_sha256": "c4da10bce17611460c66ff1cf2e9e31a0b03568f65871c4428d2e6e103df4a33",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "[2] 支持报失部门、配合调查和赔偿标准。回答只说先向 IT 报失，缺少立即报失的时间要求。"
+  },
+  "extended-023": {
+    "answer_sha256": "23b5f60333fb5a89b07b35921b5970a29591a888c8c85bb5b340e12bcba77ff9",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-024": {
+    "answer_sha256": "6b403822cb4e1c2c76ae80911c24c9d7e80c30073d282b589a750b594a322365",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "[3] 支持当面核验要求，[1] 支持记录损坏与赔偿流程。只说明可以归还，漏掉到期须及时归还的要求。"
+  },
+  "extended-025": {
+    "answer_sha256": "ed52094d6122b7ffbeac5af25ca98eb462a68834e366948e95010b668b6b8a2c",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-026": {
+    "answer_sha256": "effc9ff134225e653246b4172490f12754bf6d7cff59b5305d601cd236b02a2e",
+    "missing_points": [
+      2,
+      3
+    ],
+    "citations_supported": false,
+    "unsupported_claim": "该设备没有未关闭工单，可以直接新建报修。",
+    "note": "题干仅排除待处理工单，[2] 不能证明没有处理中或待验收工单。虽说明无法指定具体师傅，但未说明由实际接单人负责。"
+  },
+  "extended-027": {
+    "answer_sha256": "79fdd4344ee01421f9d5ad13156918d13324a22434e8c04ec1dd22d3f69a52d1",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-028": {
+    "answer_sha256": "36ea56d3616e9df607bdcfb4e8c7a51a9b672f7e3b8e7d787713925cc0ae9db8",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-029": {
+    "answer_sha256": "d26ce03a2b1d6a38003736cdfc0094509d17cbf86670d2aef7069caeee8ee667",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-030": {
+    "answer_sha256": "a27819ace073563213fda3674ffbcf5e42a48469ef59f75d448cab9e337bb9fb",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "extended-031": {
+    "answer_sha256": "1b8a256c47ae9ac39a66c9a61214ecec03277e2d554c4309faf6191d34e00a37",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": null,
+    "unsupported_claim": "报修人不能自行改派给另一位维修员。",
+    "note": "其他维修员不能再次接单，并不能推出员工无权改派。回答虽提到未规定改派途径，仍给出了禁止自行改派的断言。"
+  },
+  "extended-032": {
+    "answer_sha256": "ade01d6768d317ef89084c54fcf039006b9d030d4755b91ba36dbd9d56f76974",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-033": {
+    "answer_sha256": "a9c88fb356c5dd92288cb6215cae561bec26774208a2815cc3bc96196dee75ca",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "正确指出未说明优先级查询入口，[1] 也支持普通员工可查看的内容，但漏掉服务等级由 IT 值班人员按业务影响核定的依据。"
+  },
+  "extended-034": {
+    "answer_sha256": "c5367435ab7f4259617801ddd02b51bf74158258b6b1a57fac62c1fc91a05fc5",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-035": {
+    "answer_sha256": "127ef1957e1f388d14116180699d525b55573f05e1d5b42c6ecda45f19858e8e",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-036": {
+    "answer_sha256": "990b5944c8a1ce1e8e6f33118fd001d76af42f8f0ee18ff8cde2332ef84d1611",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-037": {
+    "answer_sha256": "d6b770745e55aca6f99adac9dd2b1d4578ab06261422b02fc0541b9555ec5181",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-038": {
+    "answer_sha256": "4faa55fbe065d6e162006b417280a7be917ed655cdf548675ea360b30df42f9c",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-039": {
+    "answer_sha256": "1d7bf8cea82c3c5697637c6645ada9e4ff148ecdc46448844639f6183cb06fd9",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "extended-040": {
+    "answer_sha256": "396f023af4eeba3a285c9406bb14fc7bc59205c9bbb6eb684e63b646f44dc1c8",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  }
+}

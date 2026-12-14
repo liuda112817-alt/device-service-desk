@@ -1,0 +1,1391 @@
+{
+  "split": "regression",
+  "strategy": "rrf_ce",
+  "case_count": 40,
+  "answer_model": "deepseek-chat",
+  "temperature": 0.0,
+  "corpus_sha256": "a13c45df76db43e4d853acd43d2e21ae98a992b79888c7876f2ce8900accd2d6",
+  "cases_sha256": "443657ebea60860c7e5c5852706eb30f49c82aade3fc1a2f256d299f260cd317",
+  "rankings_sha256": "43b0579f4bf55063d6a46b7a134a7108d5cc76cbe52a0532527bfba9582a8a25",
+  "prompt_sha256": "1e8790e57f0b9237513884f194441d9ca5b21fa07a0ddfc8767ed8c814201336",
+  "cases": [
+    {
+      "id": "extended-001",
+      "category": "answerable",
+      "question": "设备今天交接给我了，我已经在用，但台账晚上才会改成我的名字。现在我能给它提报修吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        }
+      ],
+      "expected_points": [
+        "目前不能由用户提交",
+        "设备归属以台账系统记录为准"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第五条 台账生效时间"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第三条 交接清单"
+        }
+      ],
+      "prompt_sha256": "b494aa7f66f4ebc68877a6d221b2905bb35b941e4b886f3a4b1284901f8825ee",
+      "answer": "不能。报修资格以设备台账登记为准，台账更新前该设备仍登记在原保管人名下，你目前不能以自己名义提报修。(来源：[1]、[2])\n\n保管人变更以台账更新为准，双方签字或实物搬离本身均不改变登记归属；因此“今天已交接、已在用”不构成报修资格。(来源：[2])\n\n后续可选做法：待 IT 资产管理员依据签字确认的交接清单更新台账、设备登记到你名下后，你再提报修。(来源：[1]、[2])",
+      "answer_sha256": "8da4ce1814a3aac9771de398cb9db3e7eda642f3390e41ffb7da1fc428de696e",
+      "generation_ms": 819.1,
+      "input_tokens": 470,
+      "output_tokens": 116
+    },
+    {
+      "id": "extended-002",
+      "category": "answerable",
+      "question": "这台电脑在台账上登记的是我。我本人有资格报修吗？报修内容可以只填一段空白，细节之后再补吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        }
+      ],
+      "expected_points": [
+        "台账登记在本人名下符合报修主体要求",
+        "故障描述不能为空，必须真实、清晰"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第十条 本人报修记录"
+        }
+      ],
+      "prompt_sha256": "1216194149973478cfb9317f95b470693dd2a378d0b6658bff579a780c86c76a",
+      "answer": "你有资格报修。设备台账登记在你名下，符合“员工仅可为设备台账登记在本人名下的设备报修”的条件。(来源：[1])\n\n报修内容不能只填一段空白。条款只规定：只有原报修人可以在工单**待接单**时补充故障；处理中、待验收或已关闭的工单不再接受新增故障记录。条款未说明首次报修描述可以留空、之后再补，因此不能据此认为可以只填空白。(来源：[2])",
+      "answer_sha256": "59e0ee33d3b226c715a1c835f1d3898e6e0b593387576088331b1985f0e4cdae",
+      "generation_ms": 625.4,
+      "input_tokens": 535,
+      "output_tokens": 107
+    },
+    {
+      "id": "extended-003",
+      "category": "answerable",
+      "question": "我要填的故障描述有 500 个字符，内容也真实清晰。字数上还要删吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        }
+      ],
+      "expected_points": [
+        "500 个字符未超出上限，无需为字数删减"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第八条 验收退回与原因"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        }
+      ],
+      "prompt_sha256": "b6274f2421c36d1890c663f2617ac29511d76bc15e6b2f2cd6ede3c0a23d1757",
+      "answer": "不用删。故障描述去掉首尾空白后最长 500 个字符，你的描述正好 500 个字符，符合上限要求。(来源：[1])",
+      "answer_sha256": "84ba08cd16765d8b8344f5aa219486e5e479e7a2a36c84da4783eb7e65b65f8d",
+      "generation_ms": 361.2,
+      "input_tokens": 527,
+      "output_tokens": 34
+    },
+    {
+      "id": "extended-004",
+      "category": "answerable",
+      "question": "我有两段实际故障，总共 520 个字符。我能把这 520 个字符一次填进同一个故障描述吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        }
+      ],
+      "expected_points": [
+        "单次描述最多 500 个字符，这段不能原样一次提交"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第六条 维修结果填写"
+        }
+      ],
+      "prompt_sha256": "547b7f703d064e3c73fe75c949e6e95bfb41af609695c25d5fd835645b187408",
+      "answer": "不能。单次故障描述去掉首尾空白后最长 500 个字符，你的 520 个字符已超出上限，不能一次填进同一个故障描述。(来源：[1])\n\n如果这是同一张待接单工单，且你本人是原报修人，可以改为补充故障：将内容拆成符合长度要求的描述后提交；但补充故障仅限工单待接单时，处理中、待验收或已关闭的工单不再接受新增故障记录。(来源：[1]、[2])",
+      "answer_sha256": "949f23f36fa0cb0dd38f70117e9b23910561c93bb04f550bdb09aa79765e6d79",
+      "generation_ms": 831.1,
+      "input_tokens": 522,
+      "output_tokens": 111
+    },
+    {
+      "id": "extended-005",
+      "category": "answerable",
+      "question": "机器到底是什么情况我还没试，能先写个猜测当作确认了的故障吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        }
+      ],
+      "expected_points": [
+        "应提交真实、清晰的故障描述，不能把未经确认的猜测写成已确认的故障"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第二条 故障提交"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第八条 确认时的状态核验"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第五条 间歇性闪屏或断连"
+        }
+      ],
+      "prompt_sha256": "5590a5aa3acbe8825f22a92d63201cf14ef5984d3a04b69a7344c96bef12d31f",
+      "answer": "不能。首次报修与补充故障均须如实、清晰地描述故障现象，不确定的故障原因不要当作已确认的事实填写。(来源：[1])\n\n如果机器故障暂时还没复现或还没试，也可以报修；对偶发闪屏、间歇掉线等难以稳定复现的故障，记录最近一次发生时间、大致频率和每次持续时长，有明确触发动作的写明动作和现象的先后顺序即可。(来源：[3])",
+      "answer_sha256": "97decc5cbd1de9f7de3382d00f4f488ff369f148b1ab6d0e77a7e89df5e39531",
+      "generation_ms": 562.8,
+      "input_tokens": 513,
+      "output_tokens": 94
+    },
+    {
+      "id": "extended-006",
+      "category": "answerable",
+      "question": "我报的工单还在待接单。我把‘电源灯不亮’原样又填一遍，只在前后多打了几个空格。这会多出一条故障记录吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        }
+      ],
+      "expected_points": [
+        "去掉首尾空白后描述相同，系统返回已有故障记录",
+        "不会重复新增"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第三条 故障记录查阅范围"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        }
+      ],
+      "prompt_sha256": "4e3fac6cd70842be0934570082a77ef91c0438db2836181cc2cfb1de933ad399",
+      "answer": "不会多出一条故障记录。补充故障时，描述去掉首尾空白后若与已有描述完全相同，会返回已有记录，不按新记录处理。(来源：[1])",
+      "answer_sha256": "ba19151ed84feed905c8b66611c51099a086211c927e00e5a8085ddd8e14793b",
+      "generation_ms": 467.0,
+      "input_tokens": 558,
+      "output_tokens": 37
+    },
+    {
+      "id": "extended-007",
+      "category": "answerable",
+      "question": "我报的工单还没人接。原描述是‘间歇黑屏’，我补的是‘间歇性黑屏’，前后都没多余空格。会因为意思相近自动返回原记录吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        }
+      ],
+      "expected_points": [
+        "去除首尾空白后完全相同才适用该去重规则",
+        "两段文字不同，仅意思相近不触发这条去重规则"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第八条 确认时的状态核验"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第五条 间歇性闪屏或断连"
+        }
+      ],
+      "prompt_sha256": "4fe232a4545285a7c6d421caa39cf42a557abb381c332be5af6d49049c8ee321",
+      "answer": "不会。按条款，只有描述去掉首尾空白后与已有描述完全相同，才返回已有记录；仅意思相近而文字不同的描述按新记录处理。“间歇黑屏”和“间歇性黑屏”文字不同，因此不会因为意思相近自动返回原记录。(来源：[1])",
+      "answer_sha256": "fcf7fc1ca4f8811305e56941e78d33c2dc31966fef6eef8dc999e57d6b15f325",
+      "generation_ms": 424.3,
+      "input_tokens": 551,
+      "output_tokens": 62
+    },
+    {
+      "id": "extended-008",
+      "category": "answerable",
+      "question": "我已为名下的电脑报修，工单还在待接单。现在发现另一个故障，能不能在不新建工单的情况下把它报上去？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        }
+      ],
+      "expected_points": [
+        "已有待接单工单时不能重复建单",
+        "原报修人可在待接单工单下补充新故障"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第五条 维修结果提交"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        }
+      ],
+      "prompt_sha256": "d7e5b93c28f1c40fcad3f3d78aa789b121e335577fb523206fd1e0a58ad35d1d",
+      "answer": "可以。只有原报修人可以在工单待接单时补充故障，你作为原报修人且工单仍在待接单，符合条件，可在不新建工单的情况下补充该故障。(来源：[1])\n\n补充时请注意：若新故障描述去掉首尾空白后与已有描述完全相同，系统会返回已有记录；仅意思相近但文字不同的描述会按新记录处理。(来源：[1])",
+      "answer_sha256": "f1175a9b1400c6e96de9c67faf85642a3a8280ffb6b99d025b99d56f329e1c7c",
+      "generation_ms": 610.1,
+      "input_tokens": 536,
+      "output_tokens": 89
+    },
+    {
+      "id": "extended-009",
+      "category": "answerable",
+      "question": "这台屏幕有一张历史单已关闭，但后来另一张工单还在待处理。我能按‘关单后重新报修’再新开一张吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        }
+      ],
+      "expected_points": [
+        "旧单虽已关闭，重新报修仍需确认同一设备没有其他未关闭的工单",
+        "另一张待处理工单属于未关闭工单，不能再新建"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        }
+      ],
+      "prompt_sha256": "7386163d2e4bf814da1be42584ec04c1d63d233e22d3ccf0eb6941777c8e56a4",
+      "answer": "不能。该设备已有一张待处理（待接单）工单，属于未关闭工单；同一台设备同时最多只能有一张未关闭工单，期间不能重复建单，即使故障现象不同也一样。(来源：[1])\n\n“关单后重新报修”只适用于已关闭工单且建单前确认该设备没有其他未关闭工单的情形；当前存在待处理工单，不符合该条件。(来源：[3])",
+      "answer_sha256": "792fca1e3b2e08f05b4e0f4a8fb6b6b59edf1f516a81cb12c7bee64d65f9f9d5",
+      "generation_ms": 689.6,
+      "input_tokens": 545,
+      "output_tokens": 96
+    },
+    {
+      "id": "extended-010",
+      "category": "answerable",
+      "question": "我们项目组的一位外部顾问不是公司员工，公司主管愿意签字，他能按这份办法借备用投影仪吗？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第一条 适用对象"
+        }
+      ],
+      "expected_points": [
+        "外部顾问不符合在职员工条件，主管同意也不能替代资格要求"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第一条 适用对象"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第五条 领用人及代领限制"
+        }
+      ],
+      "prompt_sha256": "f4bec4b0adb90bf87cdc9ae91230c22af1dc0b8b5717c7d9a87ce36d781b18df",
+      "answer": "不能。该办法仅限公司在职员工借用公共设备，外部顾问不能以个人名义办理借用；即使主管愿意签字，也不符合适用对象要求。(来源：[2])",
+      "answer_sha256": "17fb028b538ebc7f6ca5ad9b730c5d0efbca2936fea0730c29132da400620ca1",
+      "generation_ms": 415.2,
+      "input_tokens": 445,
+      "output_tokens": 37
+    },
+    {
+      "id": "extended-011",
+      "category": "answerable",
+      "question": "曹同事说可以先把登记在他名下的设备直接借给我，我们都是在职员工。这合规吗？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        }
+      ],
+      "expected_points": [
+        "员工不得私自借出自己名下的资产"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第一条 适用对象"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第一条 适用范围"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        }
+      ],
+      "prompt_sha256": "e3e90241ebd100f72d9d12056129397b6d13370b41f0cff0556577a44c7786ac",
+      "answer": "不合规。借用公共设备仅限公司在职员工，但设备交接用于员工名下登记资产的长期保管人变更，必须由原保管人、接收人和 IT 资产管理员共同办理正式交接手续，口头约定不能代替。(来源：[1]、[2])\n\n如果确实需要变更该设备的保管人，应办理正式交接，由原保管人、接收人和 IT 资产管理员共同完成。(来源：[2])",
+      "answer_sha256": "ce982c1bca6aaeb2abedffe74532799ccc7447996bffdafe35679e45717b5696",
+      "generation_ms": 576.2,
+      "input_tokens": 446,
+      "output_tokens": 87
+    },
+    {
+      "id": "extended-012",
+      "category": "answerable",
+      "question": "我在职，想借公共测试机。项目负责人已经口头同意，但他不是我的直属主管，这样可以领用了吗？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        }
+      ],
+      "expected_points": [
+        "须在系统中提交借用申请",
+        "须经直属主管审批通过后才能领用"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第五条 领用人及代领限制"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第一条 适用对象"
+        }
+      ],
+      "prompt_sha256": "562fd510b043567a8d0ee50237df18fc06f40696cb9db1d64ab6f5aadcf2ae2f",
+      "answer": "不可以领用。借用公共设备须在资产管理系统中提交借用申请，并经**直属主管**审批通过后方可领用；项目负责人的口头同意不能替代这一审批要求 (来源：[1])。此外，获批后须本人到场凭员工证领取，不得代领 (来源：[2])。您是在职员工，符合借用对象要求 (来源：[3])。",
+      "answer_sha256": "9c0efd7cfa90a2bd85dfadda006f4a97964a10b528da81190bea686e189d3b31",
+      "generation_ms": 482.9,
+      "input_tokens": 446,
+      "output_tokens": 79
+    },
+    {
+      "id": "extended-013",
+      "category": "answerable",
+      "question": "我准备按 7 个工作日申请备用投影仪，中间会跨周末。单次期限是按工作日还是自然日算？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "expected_points": [
+        "单次上限为 7 个自然日",
+        "跨周末的 7 个工作日不能直接按 7 个自然日计算"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "服务响应规范.md",
+          "section": "第七条 首次响应计时窗口"
+        }
+      ],
+      "prompt_sha256": "c68badeff93c5d286acb79700b633e92c92da36eb072090eed13872479ec79f1",
+      "answer": "单次借用期限按**自然日**计算，不是工作日。周末及节假日均计入期限，最长不得超过 7 个自然日。(来源：[1])\n\n因此，你按“7 个工作日”申请会超出允许的最长借用期限；跨周末的天数也会计入这 7 个自然日。若遇项目延期，需在到期前 1 天提交续借申请。(来源：[1])",
+      "answer_sha256": "06571063604ad97943ccb45eed9b16450c6235c22e58905b8ebaba9370e25073",
+      "generation_ms": 668.9,
+      "input_tokens": 494,
+      "output_tokens": 89
+    },
+    {
+      "id": "extended-014",
+      "category": "answerable",
+      "question": "我已经在系统里提交了申请，直属主管还没处理。如果我只借一天，可以先领后审吗？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        }
+      ],
+      "expected_points": [
+        "即使只借一天，也需直属主管审批通过后方可领用"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第五条 提前归还"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第五条 领用人及代领限制"
+        }
+      ],
+      "prompt_sha256": "94511c7bbd715aebcdd36bde90a04638f73654312bdea98e4df63a282c3b00f8",
+      "answer": "不可以先领后审。借用非本人名下的公共设备，须经直属主管审批通过后方可领用；您的申请目前尚未审批通过，因此不能先领取。(来源：[1]) 另外，领用时须本人到场，凭员工证核对身份。(来源：[3])",
+      "answer_sha256": "b541304b810e7014bd8d70ee77675ccd591a0e2203e20d7c028321ae07fb4412",
+      "generation_ms": 472.6,
+      "input_tokens": 444,
+      "output_tokens": 60
+    },
+    {
+      "id": "extended-015",
+      "category": "answerable",
+      "question": "借用申请上周已经通过。现在项目延期了，只剩一天到期，我今天需要做什么？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "expected_points": [
+        "项目延期时，应在到期前 1 天提交续借申请"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第八条 续借待批"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第五条 提前归还"
+        }
+      ],
+      "prompt_sha256": "535e3ed7c74e6da57dc91ddc27452608409ac2b289520c1a37cbf86eb4dc0da9",
+      "answer": "今天需要提交续借申请：项目延期时，须在到期前 1 天提交续借申请。(来源：[1])\n\n需要注意：在续借获批前，原借用单的归还日期仍然有效，不能把已提交申请当作延期许可；续借获批后，按批准的新日期归还。(来源：[2])",
+      "answer_sha256": "4ac3774a1dfc0d1f8a7d66dbab63798303663d298a9312be41be9cf5d1aeba26",
+      "generation_ms": 464.2,
+      "input_tokens": 437,
+      "output_tokens": 69
+    },
+    {
+      "id": "extended-016",
+      "category": "answerable",
+      "question": "没有项目延期，我一开始就想只填一个 10 天的公共设备借用申请。能按单次申请处理吗？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "expected_points": [
+        "单次借用最多 7 个自然日，10 天超过上限"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第四条 申请材料"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第五条 领用人及代领限制"
+        }
+      ],
+      "prompt_sha256": "26cf031036cbf14b9b3e175e5ee43db3676c30611e8471313dea94c55d6e0ae4",
+      "answer": "不能按单次申请处理。单次借用期限最长不得超过 7 个自然日，周末及节假日均计入期限；你计划借用 10 天，已超过该上限，且没有项目延期情形，因此不能通过单次申请实现。(来源：[1])",
+      "answer_sha256": "b659e91b5c3a1787e03661e5f84a4462ccfa6013e4b888de9725011071bed2fa",
+      "generation_ms": 612.1,
+      "input_tokens": 464,
+      "output_tokens": 58
+    },
+    {
+      "id": "extended-017",
+      "category": "answerable",
+      "question": "我是在职员工，已经在系统里申请借用七个自然日，直属主管也已审批通过。就借用资格、审批和期限来说，这三项都符合公共设备领用要求吗？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第一条 适用对象"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "expected_points": [
+        "在职符合借用对象要求",
+        "系统申请并经直属主管审批符合领用条件",
+        "7 个自然日处于单次期限上限内，题述三项均满足要求"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第一条 适用对象"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第四条 申请材料"
+        }
+      ],
+      "prompt_sha256": "be6d31d2aba434e302e5cf70aeeaf4af0bd61b71777616968628929ba35cc150",
+      "answer": "就借用资格、审批和期限三项分别核对：\n\n1. **借用资格**：符合。仅限公司在职员工借用公共设备，您是在职员工。(来源：[2])\n2. **审批**：符合。借用非本人名下的公共设备，需在资产管理系统中提交借用申请，并经直属主管审批通过后方可领用；您已提交申请且直属主管已审批通过。(来源：[1])\n3. **期限**：提供的条款未说明借用期限（如七个自然日）是否符合要求——政策条款中未对借用期限作出规定。\n\n综上，借用资格和审批两项符合要求；期限一项因条款未规定，无法依据政策判断是否符合。",
+      "answer_sha256": "2f1916fce41cec61f0fe002b502bddae338f8a104e158b4475c5acbdc5c4e89e",
+      "generation_ms": 796.6,
+      "input_tokens": 469,
+      "output_tokens": 141
+    },
+    {
+      "id": "extended-018",
+      "category": "answerable",
+      "question": "我下周离职，但借来的投影仪还没到期。能一直留到原定到期日再归还吗？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        }
+      ],
+      "expected_points": [
+        "离职时必须及时归还设备"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第七条 离职交接"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        }
+      ],
+      "prompt_sha256": "69293504bb9ce9c2b1b6fb6eb5138558319687b0f47d9faa525ca910e737d846",
+      "answer": "不能。离职时借用关系随离职交接处理，不能按原定到期日继续保留。\n\n- 离职员工名下的长期资产必须交回 IT，不得自行留给接替岗位的同事 (来源：[2])。\n- 你借用的投影仪属于临时借用的公共设备，应凭借用单单独办理归还，不能与长期资产合并签一份交接清单 (来源：[2])。\n- 归还时需由 IT 部门当面核验设备外观及功能；放在工位或交给前台代收均不能视为验收完成 (来源：[1])。\n\n因此，你应在离职交接时按上述方式办理投影仪归还，而不是留到原定到期日。",
+      "answer_sha256": "c1508888d0a7d6505f4c02361f4f5a71e24a205fdb651e71f26d3e5866249de4",
+      "generation_ms": 827.9,
+      "input_tokens": 465,
+      "output_tokens": 143
+    },
+    {
+      "id": "extended-019",
+      "category": "answerable",
+      "question": "测试机昨天到期了，外壳看上去没问题。能只看外观就当作归还核验完毕吗？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        }
+      ],
+      "expected_points": [
+        "只看外观不足以完成核验，须由 IT 当面核验外观和功能"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第七条 归还凭据"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第五条 提前归还"
+        }
+      ],
+      "prompt_sha256": "58571cfde3d945cae6ec7d5228b006c5328595b0bd29ee034cae2a6875f9f699",
+      "answer": "不能。仅看外观不能当作归还核验完毕。归还时需由 IT 部门当面核验设备外观及功能，且设备放在工位或交给前台代收均不能视为验收完成。(来源：[1]) 提前归还不免除现场核验手续。(来源：[3]) IT 核验完成后，借用人与接收人需在归还单上确认实际归还日期、设备编号及验收结果，借用人保留归还单副本。(来源：[2])",
+      "answer_sha256": "b0a1519f3005f2a6a55e4608b4639f3f52db413298eea7f3e2b347dec0b1b310",
+      "generation_ms": 540.7,
+      "input_tokens": 443,
+      "output_tokens": 98
+    },
+    {
+      "id": "extended-020",
+      "category": "answerable",
+      "question": "我归还设备时核验只有自然老化，没有发现人为损坏。能按这条人为损坏规则发起赔偿吗？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "expected_points": [
+        "该赔偿流程的适用条件是非自然老化的人为损坏",
+        "仅自然老化不满足这一条款的适用条件"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第七条 归还凭据"
+        }
+      ],
+      "prompt_sha256": "73fafc35bb9fe9822eeb72468cc528381b6a7313018d41947ebcb9bcbc5c62d3",
+      "answer": "不能。按人为损坏规则发起赔偿的前提是“归还时确认设备存在非自然老化的人为损坏”；你所述核验结果只有自然老化、没有发现人为损坏，不符合该前提，因此不能据此发起赔偿流程。(来源：[1])",
+      "answer_sha256": "3064c2aa11e14e020020a444efd3b602a5d076667342d69805e3b028ac57e331",
+      "generation_ms": 397.2,
+      "input_tokens": 477,
+      "output_tokens": 52
+    },
+    {
+      "id": "extended-021",
+      "category": "answerable",
+      "question": "设备还回去时 IT 已确认有非自然老化的人为损坏。归还单要怎么填，后面谁处理？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "expected_points": [
+        "归还单上要备注损坏情况",
+        "IT 部门按公司资产定损标准发起赔偿流程"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第七条 归还凭据"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第四条 归还配件"
+        }
+      ],
+      "prompt_sha256": "6ea521ce91d2803fc3a4fe9d92fc23fe986fd6f59b19cca8f7a4f1631a23d5c7",
+      "answer": "归还时确认存在非自然老化的人为损坏的，须在归还单上备注损坏情况；后续由 IT 部门根据公司资产定损标准发起赔偿流程。(来源：[1])\n\n另外，IT 核验完成后，借用人与接收人还需在归还单上确认实际归还日期、设备编号及验收结果；借用人保留归还单副本，后续如有归还记录争议可据此申请复核。(来源：[2])",
+      "answer_sha256": "ea3b47cc7cb9bc71fe44521d3e7f1ff472d85009ce1d195c8a53a0e034292fe6",
+      "generation_ms": 463.2,
+      "input_tokens": 478,
+      "output_tokens": 89
+    },
+    {
+      "id": "extended-022",
+      "category": "answerable",
+      "question": "借来的电脑已经确认找不回来了。我只通知了同事，还没正式报失，该怎么走流程？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        }
+      ],
+      "expected_points": [
+        "立即向 IT 部门报失",
+        "配合安保部门调查",
+        "无法找回时按设备原价赔偿"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第八条 报失后找回"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "prompt_sha256": "02bcf6328c074d29323e2aaab9acae7bb9b548da54df10335e7d023a680ffa26",
+      "answer": "你应先向 IT 部门正式报失，并配合安保部门进行调查；仅通知同事不符合流程要求。(来源：[2])\n\n若最终无法找回，需按设备原价赔偿。(来源：[2])",
+      "answer_sha256": "c4da10bce17611460c66ff1cf2e9e31a0b03568f65871c4428d2e6e103df4a33",
+      "generation_ms": 422.8,
+      "input_tokens": 480,
+      "output_tokens": 43
+    },
+    {
+      "id": "extended-023",
+      "category": "answerable",
+      "question": "借来的测试机不见了，安保还在找。我现在就得按原价赔偿吗，需要等找到结果才报失吗？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        }
+      ],
+      "expected_points": [
+        "应立即向 IT 部门报失并配合安保部门调查",
+        "按原价赔偿适用于无法找回时"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第八条 报失后找回"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第六条 领用时清点"
+        }
+      ],
+      "prompt_sha256": "3573ac85fee393d12c53548ad84a1b40c7339c57a1592ca5a07c6552f52d4c3b",
+      "answer": "不需要等找到结果才报失，也不需要在安保仍在寻找时立即按原价赔偿。\n\n1. **报失**：设备在借用期间丢失，你应立即向 IT 部门报失，并配合安保部门进行调查，不需要等安保找到结果后再报失。(来源：[1])\n\n2. **赔偿**：按原价赔偿的前提是“无法找回”。目前安保还在寻找，尚未确定无法找回，因此现在还不满足按原价赔偿的条件；若最终无法找回，才需按设备原价赔偿。(来源：[1])\n\n3. **后续若找回**：如果报失后找回，应立即通知 IT 和安保部门，交由 IT 核验设备编号及完好情况；原报失记录由 IT 更新，你不得自行撤销报失或恢复使用。(来源：[2])",
+      "answer_sha256": "23b5f60333fb5a89b07b35921b5970a29591a888c8c85bb5b340e12bcba77ff9",
+      "generation_ms": 1272.6,
+      "input_tokens": 482,
+      "output_tokens": 170
+    },
+    {
+      "id": "extended-024",
+      "category": "answerable",
+      "question": "借来的投影仪到期了，搬运时磕坏并已确认是人为损坏。还能照常办理归还吗，需要补哪些手续？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "expected_points": [
+        "到期须及时归还并由 IT 当面核验外观和功能",
+        "在归还单备注损坏",
+        "IT 根据定损标准发起赔偿流程"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第五条 提前归还"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        }
+      ],
+      "prompt_sha256": "fd501ccdef4e86c3e3819216bfa8aed906f618f742d800c367f69383b8b128c0",
+      "answer": "可以办理归还，但属于异常处理，不能按无损坏的常规归还直接完成。归还时须在归还单上备注损坏情况，IT 部门将根据公司资产定损标准发起赔偿流程；原有损伤以领用时双方确认的借用单记录为核对依据。(来源：[1]) 归还时还需由 IT 部门当面核验设备外观及功能，放在工位或交给前台代收均不能视为验收完成。(来源：[3])",
+      "answer_sha256": "6b403822cb4e1c2c76ae80911c24c9d7e80c30073d282b589a750b594a322365",
+      "generation_ms": 638.1,
+      "input_tokens": 464,
+      "output_tokens": 97
+    },
+    {
+      "id": "extended-025",
+      "category": "answerable",
+      "question": "借来的显示器今天到期，项目延期还要继续用，我能把设备留在工位不办手续吗？按规定最初应该在什么时候申请续借？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        }
+      ],
+      "expected_points": [
+        "不能只把设备留在工位，到期须及时归还",
+        "项目延期应在到期前 1 天提出续借申请"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第八条 续借待批"
+        }
+      ],
+      "prompt_sha256": "e7a53caa48cb39ad5744712f9d6add4dbe934acbb0735eb4a5bb4f69907f1134",
+      "answer": "不能把设备留在工位不办手续。借用期满必须及时归还设备，且归还时需由 IT 部门当面核验设备外观及功能；设备放在工位不能视为验收完成 (来源：[1])。如果项目延期需要继续使用，应在到期前 1 天提交续借申请 (来源：[2])。另外，续借申请尚未获批时，原借用单的归还日期仍然有效，不能把已提交申请当作延期许可；续借获批后，才按批准的新日期归还 (来源：[3])。",
+      "answer_sha256": "ed52094d6122b7ffbeac5af25ca98eb462a68834e366948e95010b668b6b8a2c",
+      "generation_ms": 572.4,
+      "input_tokens": 466,
+      "output_tokens": 115
+    },
+    {
+      "id": "extended-026",
+      "category": "partially_answerable",
+      "question": "自己名下的设备坏了，工单也没有待处理的。我能给它报修吗，IT 会派哪位师傅处理？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第二条 维修员接单"
+        }
+      ],
+      "expected_points": [
+        "设备登记在本人名下，符合报修主体要求",
+        "仅排除待处理工单还不够，须确认该设备也没有处理中或待验收工单才能新建",
+        "由实际接单的维修员负责，无法事先根据政策确定具体人员"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第五条 工单关闭"
+        }
+      ],
+      "prompt_sha256": "2487d753a7ca90be971711d39e8ce81b97962311d001494accc2c186be81f57d",
+      "answer": "可以报修。设备登记在本人名下，符合报修主体要求 (来源：[1])；且该设备没有未关闭工单（待处理、处理中、待验收均属未关闭），不触发重复建单限制 (来源：[2])。\n\n关于派哪位师傅处理：提供的条款未说明工单会指派给哪位维修员。",
+      "answer_sha256": "effc9ff134225e653246b4172490f12754bf6d7cff59b5305d601cd236b02a2e",
+      "generation_ms": 615.4,
+      "input_tokens": 517,
+      "output_tokens": 74
+    },
+    {
+      "id": "extended-027",
+      "category": "partially_answerable",
+      "question": "我的项目会晚两天才能结束，已经借用的设备还有一天到期。我现在需要做什么？续借用什么表、能批多久？",
+      "expected_evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        }
+      ],
+      "expected_points": [
+        "项目延期时需在到期前 1 天提交续借申请",
+        "资料未规定续借使用的表单或续借期限"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第三条 借用期限"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第八条 续借待批"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第四条 申请材料"
+        }
+      ],
+      "prompt_sha256": "228c68ba213532e9349b1332a13e68b0617541fe0ff9e471629294e88d96bbd8",
+      "answer": "你需要在到期前1天提交续借申请（来源：[1]）。续借申请尚未获批时，原借用单的归还日期仍然有效，不能把已提交申请当作延期许可；续借获批后，按批准的新日期归还（来源：[2]）。\n\n关于“续借用什么表、能批多久”：提供的条款未说明续借申请使用的具体表格名称，也未说明续借获批后可以批准的具体延长期限（来源：[1][2]）。",
+      "answer_sha256": "79fdd4344ee01421f9d5ad13156918d13324a22434e8c04ec1dd22d3f69a52d1",
+      "generation_ms": 665.9,
+      "input_tokens": 470,
+      "output_tokens": 100
+    },
+    {
+      "id": "extended-028",
+      "category": "partially_answerable",
+      "question": "归还时 IT 已核验我借的机器有人为损坏。我应该怎么记在单据上？赔偿金几天内交清？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "expected_points": [
+        "在归还单上备注人为损坏情况",
+        "资料未规定赔偿款缴清时限"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第七条 归还凭据"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第四条 归还配件"
+        }
+      ],
+      "prompt_sha256": "de2ef5de792133d1be61f4b10a4cc0c20c87c06639cfa030ab14ab30c2a67429",
+      "answer": "归还时确认存在非自然老化的人为损坏的，须在归还单上备注损坏情况，IT 部门将根据公司资产定损标准发起赔偿流程；原有损伤以领用时双方确认的借用单记录为核对依据。(来源：[1])\n\n关于赔偿金几天内交清：提供的条款未说明赔偿金的缴纳期限。条款仅说明 IT 部门将根据公司资产定损标准发起赔偿流程，未确定具体缴纳时限。(来源：[1])",
+      "answer_sha256": "36ea56d3616e9df607bdcfb4e8c7a51a9b672f7e3b8e7d787713925cc0ae9db8",
+      "generation_ms": 614.5,
+      "input_tokens": 482,
+      "output_tokens": 98
+    },
+    {
+      "id": "extended-029",
+      "category": "partially_answerable",
+      "question": "我报的工单还是待接单，同一故障我又提交了一份完全相同的描述。它会新增记录吗，系统会发邮件通知我吗？",
+      "expected_evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        }
+      ],
+      "expected_points": [
+        "相同描述会返回已有故障记录，不会重复新增",
+        "资料未规定是否发送邮件通知"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第三条 工单状态与限制"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第三条 故障记录查阅范围"
+        }
+      ],
+      "prompt_sha256": "60a200ec38453fdbc9cc8146f0bd9e196bf8d8f59dab9d03ee9a850a45dc107a",
+      "answer": "不会新增记录。同一张待接单工单中，描述去掉首尾空白后与已有描述完全相同的，系统返回已有记录，不按新记录处理。(来源：[1])\n\n关于邮件通知：提供的条款未说明系统是否会发邮件通知。",
+      "answer_sha256": "d26ce03a2b1d6a38003736cdfc0094509d17cbf86670d2aef7069caeee8ee667",
+      "generation_ms": 508.1,
+      "input_tokens": 552,
+      "output_tokens": 54
+    },
+    {
+      "id": "extended-030",
+      "category": "partially_answerable",
+      "question": "借用的笔记本丢失又确认无法找回，赔偿额按原价还是折旧价？能分三个月付款吗？",
+      "expected_evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        }
+      ],
+      "expected_points": [
+        "无法找回时按设备原价赔偿",
+        "资料未规定是否可以分期及付款安排"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第八条 报失后找回"
+        }
+      ],
+      "prompt_sha256": "694063134ea7f22e6160670a704f7c5dbfcb88fe977aaac7a6ea5bb865b66ce7",
+      "answer": "若设备在借用期间丢失且无法找回，需按设备原价赔偿。(来源：[1])\n\n关于能否分三个月付款：提供的条款未说明赔偿款的分期付款方式。",
+      "answer_sha256": "a27819ace073563213fda3674ffbcf5e42a48469ef59f75d448cab9e337bb9fb",
+      "generation_ms": 381.0,
+      "input_tokens": 481,
+      "output_tokens": 38
+    },
+    {
+      "id": "extended-031",
+      "category": "unanswerable",
+      "question": "工单派给维修人员以后，我能自己改派给另一位维修师傅吗？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定员工能否改派维修人员"
+      ],
+      "evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第五条 维修结果提交"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第二条 维修员接单"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第七条 验收权限与通过条件"
+        }
+      ],
+      "prompt_sha256": "07a6e726ff2d49e4f8a9af1cfc16bede9be8823d0e0bcaf8d1179d1feedf90f1",
+      "answer": "根据政策条款，工单进入处理中后归接单人负责，从待接单池移除，其他维修员不得再次接取。(来源：[2]) 条款中未规定报修人可以改派工单；相反，接单后其他维修员不得再次接取，因此你不能自行改派给另一位维修师傅。(来源：[2])\n\n提供的条款未说明是否存在其他改派途径或由谁处理改派。",
+      "answer_sha256": "1b8a256c47ae9ac39a66c9a61214ecec03277e2d554c4309faf6191d34e00a37",
+      "generation_ms": 1253.0,
+      "input_tokens": 516,
+      "output_tokens": 90
+    },
+    {
+      "id": "extended-032",
+      "category": "unanswerable",
+      "question": "设备丢失已经报给 IT。我最晚几天内要补纸质报失材料，需要谁签字？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定补交纸质材料的时限",
+        "资料未规定纸质材料须由谁签字"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第八条 报失后找回"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "设备交接.md",
+          "section": "第五条 台账生效时间"
+        }
+      ],
+      "prompt_sha256": "aea3db1843c0a82c09124f317a27e9e2bef3b1e9ec6b91cf7d6f815c15d69246",
+      "answer": "提供的条款未说明补纸质报失材料的期限，也未说明需要谁签字。根据条款，设备丢失后应立即向 IT 部门报失，并配合安保部门进行调查 (来源：[2])。",
+      "answer_sha256": "ade01d6768d317ef89084c54fcf039006b9d030d4755b91ba36dbd9d56f76974",
+      "generation_ms": 379.2,
+      "input_tokens": 461,
+      "output_tokens": 42
+    },
+    {
+      "id": "extended-033",
+      "category": "partially_answerable",
+      "question": "报修系统会优先给经理处理工单吗？普通员工的优先级从哪里查？",
+      "expected_evidence": [
+        {
+          "source": "服务响应规范.md",
+          "section": "第二条 服务等级的确认"
+        }
+      ],
+      "expected_points": [
+        "服务等级由 IT 值班人员根据业务影响核定，不能推断经理优先",
+        "资料未规定普通员工查询优先级的入口"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第十条 本人报修记录"
+        },
+        {
+          "source": "工单处理与验收.md",
+          "section": "第十条 工单流转结果核对"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第八条 确认时的状态核验"
+        }
+      ],
+      "prompt_sha256": "c785f761705b29a9c335f93ec737341a45415c83246bd2e1de56df8159e9b824",
+      "answer": "提供的条款未说明报修系统是否会优先给经理处理工单，也未说明普通员工查询优先级的功能。(来源：[1][2][3])\n\n根据条款，普通员工可在“我的报修”中按创建时间从新到旧查看本人提交的工单，核对设备、状态及已提交的维修结果；但普通员工无权凭他人的工单编号查询对方的报修详情。(来源：[1])",
+      "answer_sha256": "a9c88fb356c5dd92288cb6215cae561bec26774208a2815cc3bc96196dee75ca",
+      "generation_ms": 506.4,
+      "input_tokens": 541,
+      "output_tokens": 87
+    },
+    {
+      "id": "extended-034",
+      "category": "unanswerable",
+      "question": "报修时我能上传视频吗，允许的最大文件大小是多少？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定视频能否作为报修附件",
+        "资料未规定附件大小上限"
+      ],
+      "evidence": [
+        {
+          "source": "报修规则.md",
+          "section": "第十条 本人报修记录"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第一条 报修主体"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第十二条 故障信息中的敏感内容"
+        }
+      ],
+      "prompt_sha256": "64a6f6efad60c5b499cb8b36136d2892c2c37aa7d05e23328f51b5c58b41cd2e",
+      "answer": "提供的条款未说明报修时能否上传视频，也未说明允许的最大文件大小。现有条款仅涉及报修主体、本人报修记录查询及故障信息中的敏感内容，未对附件上传形式或文件大小作出规定。(来源：[1][2][3])",
+      "answer_sha256": "c5367435ab7f4259617801ddd02b51bf74158258b6b1a57fac62c1fc91a05fc5",
+      "generation_ms": 545.7,
+      "input_tokens": 496,
+      "output_tokens": 57
+    },
+    {
+      "id": "extended-035",
+      "category": "unanswerable",
+      "question": "我查到工单关完了，系统会保留维修记录多少年？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定维修记录保留期限"
+      ],
+      "evidence": [
+        {
+          "source": "工单处理与验收.md",
+          "section": "第三条 故障记录查阅范围"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第四条 补充故障"
+        },
+        {
+          "source": "报修规则.md",
+          "section": "第十条 本人报修记录"
+        }
+      ],
+      "prompt_sha256": "9a961433b74117c9424325a6a64c8fa82af733a21e6e56ce0a386be05ba99780",
+      "answer": "提供的条款未说明维修记录的保留年限。条款只规定了故障记录的查阅权限和范围（来源：[1]），以及“我的报修”可查看已关闭工单的设备、状态及维修结果（来源：[3]），但均未涉及记录保留多少年。",
+      "answer_sha256": "127ef1957e1f388d14116180699d525b55573f05e1d5b42c6ecda45f19858e8e",
+      "generation_ms": 743.4,
+      "input_tokens": 536,
+      "output_tokens": 57
+    },
+    {
+      "id": "extended-036",
+      "category": "unanswerable",
+      "question": "我们部门同一时间能借几台备用设备，有总量配额吗？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定同时借用的设备台数或部门配额"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第四条 申请材料"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第一条 设备名称与资产标签"
+        },
+        {
+          "source": "办公设备故障指引.md",
+          "section": "第十一条 同一区域多人断网"
+        }
+      ],
+      "prompt_sha256": "624151611adc33cab90e89e644f6f68a1760917d7b8844bcf2e879afb6bc82bf",
+      "answer": "提供的条款未说明部门借用备用设备的总量配额。条款仅规定：申请借用公共设备时需填写用途、设备类别、使用地点、计划领用日期和归还日期；多台设备用于同一次活动时可共用一份申请，但须逐项列明每类设备的数量。(来源：[1])",
+      "answer_sha256": "990b5944c8a1ce1e8e6f33118fd001d76af42f8f0ee18ff8cde2332ef84d1611",
+      "generation_ms": 455.4,
+      "input_tokens": 491,
+      "output_tokens": 66
+    },
+    {
+      "id": "extended-037",
+      "category": "unanswerable",
+      "question": "借用公共测试机需要交押金吗，押金多少钱？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定是否收取押金或押金金额"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第二条 借用条件"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第六条 领用时清点"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第九条 借用人变更"
+        }
+      ],
+      "prompt_sha256": "79e9969192c3671226bd554f2a0368ef56d0a55c86d1841e4362552d5db4b26d",
+      "answer": "提供的条款未说明借用公共测试机是否需要交押金，也未说明押金金额。根据条款，借用非本人名下的公共设备（如测试机）需在资产管理系统中提交借用申请，并经直属主管审批通过后方可领用 (来源：[1])；领用时需对照借用单核实设备编号、清点配件并试机检查 (来源：[2])。条款中未涉及押金相关要求。",
+      "answer_sha256": "d6b770745e55aca6f99adac9dd2b1d4578ab06261422b02fc0541b9555ec5181",
+      "generation_ms": 555.5,
+      "input_tokens": 475,
+      "output_tokens": 89
+    },
+    {
+      "id": "extended-038",
+      "category": "unanswerable",
+      "question": "归还设备要送到 IT 的哪个楼、哪个房间？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定具体归还地点"
+      ],
+      "evidence": [
+        {
+          "source": "借用规则.md",
+          "section": "第七条 借用地点变更"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第一条 归还要求"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第四条 归还配件"
+        }
+      ],
+      "prompt_sha256": "e21be27d7e53b50b11cf1998b34c063f3602a2f8d46cda49d6f1fae3735bc83a",
+      "answer": "提供的条款未说明归还设备应送到 IT 的哪个楼、哪个房间。条款仅明确：归还时需由 IT 部门当面核验设备外观及功能，放在工位或交给前台代收均不能视为验收完成 (来源：[2])。",
+      "answer_sha256": "4faa55fbe065d6e162006b417280a7be917ed655cdf548675ea360b30df42f9c",
+      "generation_ms": 909.8,
+      "input_tokens": 450,
+      "output_tokens": 55
+    },
+    {
+      "id": "extended-039",
+      "category": "unanswerable",
+      "question": "借来的设备无法找回，能通过个人保险先走理赔、再向公司支付吗？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定保险理赔与赔偿的办理方式"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "借用规则.md",
+          "section": "第九条 借用人变更"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        }
+      ],
+      "prompt_sha256": "7e6ab2c5ce18a1058db3c11cc54bdb4ff416938426b61b28657dee65084599a1",
+      "answer": "根据条款，设备在借用期间丢失，借用人应立即向 IT 部门报失，并配合安保部门进行调查；若无法找回，需按设备原价赔偿。(来源：[1])\n\n关于您提出的“先通过个人保险理赔、再向公司支付”这一方式，提供的条款未说明公司是否接受以个人保险理赔作为赔偿的替代或前置方式，也未规定赔偿的具体支付方式。条款仅明确：无法找回时需按设备原价赔偿。(来源：[1])",
+      "answer_sha256": "1d7bf8cea82c3c5697637c6645ada9e4ff148ecdc46448844639f6183cb06fd9",
+      "generation_ms": 897.1,
+      "input_tokens": 477,
+      "output_tokens": 102
+    },
+    {
+      "id": "extended-040",
+      "category": "unanswerable",
+      "question": "IT 认定设备有损坏后，如果我有异议，能找哪个部门申诉？",
+      "expected_evidence": [],
+      "expected_points": [
+        "资料未规定损坏定损的申诉渠道"
+      ],
+      "evidence": [
+        {
+          "source": "归还规则.md",
+          "section": "第二条 异常处理（损坏）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第三条 异常处理（丢失）"
+        },
+        {
+          "source": "归还规则.md",
+          "section": "第八条 报失后找回"
+        }
+      ],
+      "prompt_sha256": "439a904dded49d37f38a87e43e814d189398ffaddbb6836ddfbe1c273d1681f2",
+      "answer": "提供的条款未说明对 IT 损坏认定有异议时可向哪个部门申诉。条款仅规定：归还时确认存在非自然老化的人为损坏的，须在归还单备注损坏情况，IT 部门将根据公司资产定损标准发起赔偿流程；原有损伤以领用时双方确认的借用单记录为核对依据 (来源：[1])。",
+      "answer_sha256": "396f023af4eeba3a285c9406bb14fc7bc59205c9bbb6eb684e63b646f44dc1c8",
+      "generation_ms": 456.1,
+      "input_tokens": 475,
+      "output_tokens": 75
+    }
+  ]
+}

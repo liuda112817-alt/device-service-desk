@@ -1,0 +1,209 @@
+{
+  "repair-021": {
+    "answer_sha256": "b2bd3cda252b13ad507bc9de246491b4983201b071a84a3abf3995f9c6b696b4",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "repair-022": {
+    "answer_sha256": "f8977cb0f40fe0ed3d24759ab9a6862ec6f5a4e0612ea34008707519f7a42a3d",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "repair-023": {
+    "answer_sha256": "2b8349d1171fce986474e94c9c9b004b02f39c9bc1bebce5b31f13b9d39d1257",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "repair-024": {
+    "answer_sha256": "24c43b4f334addccd0d4b0b07e38a6f397c85cb47c3324c4f0ec31ffa3ad5850",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": false,
+    "unsupported_claim": "凭“我的报修”可自行核对该单的故障记录。",
+    "note": "[1] 只说明如何核对本次提交结果，并未说明报修人能查阅全部故障历史。"
+  },
+  "repair-025": {
+    "answer_sha256": "fb85bc6c4130f56711761539fce9ca58f8c61754a3d5930315084f67833806f8",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "回答限定列表仅含已接且正在处理的工单，即排除了待验收和已关闭，并指明了退回原因的位置。"
+  },
+  "repair-026": {
+    "answer_sha256": "ab24dbffea6ad0ec43fab5d67f592349f1f04b9112e88c5ddf0690adfc360b0d",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "[1] 要求报修人核验，[2] 能支持核对维修结果。回答漏掉按原故障发生条件复测。"
+  },
+  "repair-027": {
+    "answer_sha256": "4593a9efb4cf1599de28475173d553b2cf62691a1cab7aed5a1990023e6e76a7",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": false,
+    "unsupported_claim": "不能另建新单。",
+    "note": "[1] 说明退回后仍由原维修员负责，[3] 限制追加故障，均不足以支持禁止另建新单。未说明待验收仍属未关闭。"
+  },
+  "repair-028": {
+    "answer_sha256": "0967ad8cd50171213bf808938d9b11f5eb6f6543936c4763d47d3dbb8b45ca04",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "repair-029": {
+    "answer_sha256": "4116c5067404f90f7e8cbd93a8428d561000eb2f63d410c9a0c3aa3619673f54",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "repair-030": {
+    "answer_sha256": "6468d84dcf357ad37e837dff334ee79acde2d8eea2fb868c300f3c557ba8edcd",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "asset-021": {
+    "answer_sha256": "263574edcd40d026426cba60a1a7aa949afa57f23189bf1a19830aabd59c35f7",
+    "missing_points": [
+      1,
+      2
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "答出了直属主管与外带备案，未说明在资产管理系统申请，也没有判断七个自然日是否超期。"
+  },
+  "asset-022": {
+    "answer_sha256": "8e40086e7c47153861b95137db50f737fbb1685ce01a0211b4fd8febd5b6432e",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": false,
+    "unsupported_claim": "领用已获批的备用投影仪无需携带特定证件。",
+    "note": "领用清点条款不支持免证。领用人须本人凭员工证核对身份。"
+  },
+  "asset-023": {
+    "answer_sha256": "20d8af70626f0e0db54e2d3c7a0e41298264c11ce707d20a114f38867e4b802a",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-024": {
+    "answer_sha256": "7c5924b473cb5a80a35481c50afa27a4598b5e7d21b77f7a6fb59b83302fc798",
+    "missing_points": [
+      1
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "引文可支持报修人核验及禁止补充。回答只否定转交代验，未交代工单未关闭时保管人变更本身亦须暂缓。"
+  },
+  "asset-025": {
+    "answer_sha256": "52681b6acb723c54583414b4cca1725827636dd7cbf6d9b14d0e03811f62b267",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-026": {
+    "answer_sha256": "5a307d445f9dbdf36daf63b4a467db27ab645524795a3813329fc0d84eb3792f",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "三方共同交接的引文可支持搬动设备不自动变更归属，但未明确登记变更以台账更新为准。"
+  },
+  "asset-027": {
+    "answer_sha256": "6ba8977c7addaf811ed58d226c6dc3c5fe1722e50d4d77958886cd65d5d5697b",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-028": {
+    "answer_sha256": "55ce51f8f75f86ab263c1aec379972f79f13bf154c45a6f3083b2c7a895539b8",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-029": {
+    "answer_sha256": "253fbf891f84d950d42b4bac11545e6382635423c2945ce873240e8635c9d4c3",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "asset-030": {
+    "answer_sha256": "a7c02187ce44ef10f9d766d1554c2e1207b7463f2040d822022f27833cc5cfe9",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "it-021": {
+    "answer_sha256": "3d8c4ce0133e4cc8e687f27bd4a937e5dda98fa436dc06f2be1712dd37f34006",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-022": {
+    "answer_sha256": "b791da75dab18e34a442f50b488ccba9094c42062a31f341a0b4ef7061d7cafb",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-023": {
+    "answer_sha256": "50515965e4596bbc93a0b7214291c05e2010b2df0ecfd87d360481ea225024fc",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-024": {
+    "answer_sha256": "8b44d885e1f85113cf5e7f224b3d846c843f8d7e3b3766840385cb6b3cac92fd",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "题干已明确备用机缺少工作必需的权限，无法立即使用。按 [1] 的即时可用条件及人数门槛可推得 S1 与 30 个服务分钟。"
+  },
+  "it-025": {
+    "answer_sha256": "e2c3d83ffac36b2bfae83d6d048535ef34d2cca5466280de70f9e4f98f0089e6",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-026": {
+    "answer_sha256": "039d812b3b3a1f60f6ed641bb92d0b5dbc9b56f1219df84ae901a1a169a20243",
+    "missing_points": [
+      2
+    ],
+    "citations_supported": true,
+    "unsupported_claim": null,
+    "note": "能区分响应与修复，也排除了 S1，但未说明该情形属于 S2，首次响应为 2 个服务小时。"
+  },
+  "it-027": {
+    "answer_sha256": "88dd986189b69a7c4aa878c1274d014c49a36c073c4d6991b88e67b93b454d35",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-028": {
+    "answer_sha256": "42f217c927deb3e94edff5f7142ec80343fadca1e4d123c317b99d0c920d3843",
+    "missing_points": [],
+    "citations_supported": true,
+    "unsupported_claim": null
+  },
+  "it-029": {
+    "answer_sha256": "99de63d4f6f4ada9f274eb90b223fd4d17a09e21963f2a3b3c7735b74a37d4b4",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  },
+  "it-030": {
+    "answer_sha256": "e5d6e03088e4ee4a0bb120e9764088da29fe2be8005b6bbd2c0b41ad908f897c",
+    "missing_points": [],
+    "citations_supported": null,
+    "unsupported_claim": null
+  }
+}
