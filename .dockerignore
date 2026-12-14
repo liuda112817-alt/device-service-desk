@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+__pycache__/
+*.pyc
+*.pyo
+web/
+data/
+.vscode/
+.idea/
+.venv/
+.pytest_cache/

@@ -8,6 +8,7 @@ import contextlib
 import io
 import os
 from pathlib import Path
+from secrets import token_urlsafe
 import sys
 import threading
 import unittest
@@ -22,12 +23,15 @@ from psycopg2.extensions import make_dsn
 from dotenv import dotenv_values
 from fastapi.testclient import TestClient
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import create_ticket as service
-import api
-from append_fault import append_ticket_fault, get_ticket_faults
-from ticket_operations import TicketClosedError, TicketOwnershipError, TicketNotFoundError
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from service_desk import api
+from service_desk.auth import password_hasher
+from service_desk.paths import ENV_FILE, PROJECT_ROOT
+from service_desk.repairs import create_ticket as service
+from service_desk.repairs.append_fault import append_ticket_fault, get_ticket_faults
+from service_desk.repairs.ticket_operations import TicketClosedError, TicketNotFoundError, TicketOwnershipError
 
 
 class ProbeConnection:
@@ -76,7 +80,7 @@ class ProbeCursor:
 class TicketIdempotencyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.base_url = dotenv_values(ROOT / ".env").get("DATABASE_URL", "")
+        cls.base_url = os.getenv("TEST_DATABASE_URL") or dotenv_values(ENV_FILE).get("DATABASE_URL", "")
         target = urlsplit(cls.base_url)
         if target.hostname not in ("localhost", "127.0.0.1", "::1") or target.path != "/repair_system":
             raise RuntimeError("Tests require the local repair_system database")
@@ -92,8 +96,14 @@ class TicketIdempotencyTests(unittest.TestCase):
         with cls.real_connect(cls.test_url) as conn:
             with conn.cursor() as cur:
                 # 测试真正的初始化顺序，避免测试表与项目 SQL 文件不一致。
-                for migration in sorted((ROOT / "sql").glob("*.sql")):
+                for migration in sorted((PROJECT_ROOT / "sql").glob("*.sql")):
                     cur.execute(migration.read_text(encoding="utf-8-sig"))
+                password = token_urlsafe(24)
+                password_hash = password_hasher.hash(password)
+                cur.execute(
+                    "INSERT INTO users (user_id, username, password_hash) VALUES ('U001', 'U001', %s), ('U002', 'U002', %s)",
+                    (password_hash, password_hash),
+                )
                 cur.execute("ALTER TABLE repair_ticket_faults ADD CHECK "
                             "(fault_description <> 'fault-write-probe')")
                 cur.execute("ALTER TABLE repair_requests ADD CHECK (request_id <> 'rollback-probe')")
@@ -103,6 +113,16 @@ class TicketIdempotencyTests(unittest.TestCase):
                 cur.executemany("INSERT INTO devices(device_id, device_name, user_id) VALUES (%s,%s,%s)",
                                 [(f"D-{i}", "test-device", "U001") for i in range(25, 40)])
         os.environ["DATABASE_URL"] = cls.test_url
+        cls.tokens = {}
+        with TestClient(api.app) as client:
+            for user_id in ("U001", "U002"):
+                response = client.post("/auth/login", json={"username": user_id, "password": password})
+                if response.status_code != 200:
+                    raise RuntimeError(f"Test employee login failed (HTTP {response.status_code})")
+                cls.tokens[user_id] = response.json()["token"]
+
+    def auth_headers(self, user_id="U001"):
+        return {"Authorization": f"Bearer {self.tokens[user_id]}"}
 
     @classmethod
     def public_counts(cls, cur):
@@ -230,7 +250,7 @@ class TicketIdempotencyTests(unittest.TestCase):
 
     def test_09_http_header_conflict_and_validation(self):
         client = TestClient(api.app)
-        headers = {"Authorization": "Bearer dev-token-u001", "Idempotency-Key": "R-http"}
+        headers = {**self.auth_headers(), "Idempotency-Key": "R-http"}
         body = {"device_id": "D-11", "fault_description": "fault"}
         first = client.post("/tickets", headers=headers, json=body)
         self.assertEqual(first.status_code, 201, first.json())
@@ -241,7 +261,7 @@ class TicketIdempotencyTests(unittest.TestCase):
                               json={**body, "fault_description": "different fault"})
         self.assertEqual(changed.status_code, 409)
         for key in (None, "", "   ", "x" * 101):
-            h = {"Authorization": "Bearer dev-token-u001"}
+            h = self.auth_headers()
             if key is not None:
                 h["Idempotency-Key"] = key
             self.assertEqual(client.post("/tickets", headers=h, json=body).status_code, 422)
@@ -259,7 +279,7 @@ class TicketIdempotencyTests(unittest.TestCase):
 
     def test_11_description_length_validation_before_database(self):
         client = TestClient(api.app)
-        headers = {"Authorization": "Bearer dev-token-u001", "Idempotency-Key": "R-length"}
+        headers = {**self.auth_headers(), "Idempotency-Key": "R-length"}
         with patch.object(api, "create_repair_ticket") as create:
             response = client.post("/tickets", headers=headers,
                                    json={"device_id": "D-13", "fault_description": "x" * 501})
@@ -302,8 +322,8 @@ class TicketIdempotencyTests(unittest.TestCase):
             append_ticket_fault("missing", "new", "U001", "A-15-missing")
         client = TestClient(api.app)
         path = f"/tickets/{target}/faults"
-        own = {"Authorization": "Bearer dev-token-u001", "Idempotency-Key": "A-15-http"}
-        other = {**own, "Authorization": "Bearer dev-token-u002"}
+        own = {**self.auth_headers(), "Idempotency-Key": "A-15-http"}
+        other = {**own, **self.auth_headers("U002")}
         self.assertEqual(client.get(path, headers=own).status_code, 200)
         self.assertEqual(client.get(path, headers=other).status_code, 403)
         self.assertEqual(client.get("/tickets/missing/faults", headers=own).status_code, 404)
@@ -359,18 +379,18 @@ class TicketIdempotencyTests(unittest.TestCase):
 
     def test_17_clean_before_length_validation(self):
         client = TestClient(api.app)
-        response = client.post("/tickets", headers={"Authorization": "Bearer dev-token-u001", "Idempotency-Key": "R-trimmed-500"},
+        response = client.post("/tickets", headers={**self.auth_headers(), "Idempotency-Key": "R-trimmed-500"},
                                json={"device_id": " D-27 ", "fault_description": "  " + "x" * 500 + "  "})
         self.assertEqual(response.status_code, 201, response.json())
         self.assertEqual(len(response.json()["fault_description"]), 500)
 
     def test_18_database_failures_remain_server_errors(self):
         client = TestClient(api.app)
-        headers = {"Authorization": "Bearer dev-token-u001", "Idempotency-Key": "R-db-fail"}
+        headers = {**self.auth_headers(), "Idempotency-Key": "R-db-fail"}
         body = {"device_id": "D-28", "fault_description": "fault"}
         for error, status in [(psycopg2.OperationalError("probe"), 503),
                               (psycopg2.ProgrammingError("probe"), 500), (KeyError("probe"), 500)]:
-            with self.assertLogs("api", level="ERROR"):
+            with self.assertLogs(api.logger, level="ERROR"):
                 with patch.object(api, "create_repair_ticket", side_effect=error):
                     self.assertEqual(client.post("/tickets", headers=headers, json=body).status_code, status)
 

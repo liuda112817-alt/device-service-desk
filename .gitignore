@@ -1,5 +1,6 @@
 # 本地环境变量与密钥，不要提交
 .env
+.env.deploy
 
 # Python
 .venv/
@@ -27,3 +28,7 @@ data/policy_chroma/
 
 # 测试运行时生成的临时向量库
 tests/policy_fix_config_*/
+
+# 本地实验缓存和未发布结果
+reports/local/
+web/web/

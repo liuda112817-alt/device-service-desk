@@ -1,0 +1,68 @@
+name: device-service-desk
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env.deploy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.deploy}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env.deploy}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      # 空数据卷会按文件名顺序执行初始化脚本。
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # 临时初始化进程只监听本地套接字，等待正式进程开放 TCP。
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  api:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env.deploy}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?Set DEEPSEEK_API_KEY in .env.deploy}
+      # MCP 子进程与 API 在同一容器，直接回调容器内的端口。
+      API_BASE_URL: http://127.0.0.1:8001
+      UVICORN_ROOT_PATH: /api
+      HF_HOME: /app/model-cache
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+    volumes:
+      - app_data:/app/data
+      - model_cache:/app/model-cache
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # Uvicorn 完成应用启动和 SQLite 初始化后，这个接口才会响应。
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/openapi.json', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  web:
+    restart: unless-stopped
+    build:
+      context: ./web
+    ports:
+      - "${WEB_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pg_data:
+  app_data:
+  model_cache:

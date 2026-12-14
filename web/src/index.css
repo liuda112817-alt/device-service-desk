@@ -1,0 +1,390 @@
+:root {
+  font: 16px/1.55 system-ui, "Microsoft YaHei", sans-serif;
+  color: #172b45;
+  background: #f1f4f8;
+  --surface: #fff;
+  --line: #d7e0eb;
+  --muted: #495e74;
+  --accent: #245bab;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, h1, h2, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+
+h2 {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.login-layout {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.login-panel {
+  width: min(100%, 26rem);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.login-form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.4rem;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.login-form input, .chat-form input {
+  display: block;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #aab9cb;
+  border-radius: 0.3rem;
+  color: inherit;
+  background: var(--surface);
+}
+
+.primary-button {
+  min-height: 2.65rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.3rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.text-button {
+  min-height: 2.65rem;
+  padding: 0.25rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.auth-alert {
+  margin-top: 1rem;
+  padding: 0.6rem 0.75rem;
+  border-inline-start: 3px solid #b43532;
+  background: #fdf0ee;
+  color: #842420;
+}
+
+.auth-actions, .desk-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auth-actions {
+  margin-top: 1rem;
+}
+
+.auth-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent);
+}
+
+.auth-followup {
+  margin-top: 0.75rem;
+}
+
+.desk-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.desk-header-inner, .desk-content {
+  width: min(100%, 75rem);
+  margin: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.desk-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.85rem;
+}
+
+.desk-account {
+  color: var(--muted);
+}
+
+.desk-content {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1.35rem;
+}
+
+.desk-sidebar, .desk-chat, .desk-records {
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.desk-sidebar ul {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-sidebar li {
+  padding: 0.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.desk-link {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border: 0;
+  border-radius: 0.28rem;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+}
+
+.desk-link:hover, .desk-link[aria-current='true'] {
+  background: #e2edff;
+  color: #174587;
+}
+
+.desk-link[aria-current='true'] {
+  font-weight: 600;
+}
+
+.desk-workspace {
+  min-width: 0;
+}
+
+.desk-chat {
+  min-height: 14rem;
+}
+
+.desk-chat p {
+  margin-top: 0.65rem;
+  color: var(--muted);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-header span, .chat-message-author {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.chat-history {
+  max-height: min(55vh, 30rem);
+  overflow-y: auto;
+}
+
+.chat-messages {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 1rem 0;
+  list-style: none;
+}
+
+.chat-message {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.chat-message[data-role='user'] {
+  justify-items: end;
+}
+
+.chat-bubble {
+  max-width: min(100%, 38rem);
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.4rem;
+  background: #edf1f6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat-message[data-role='user'] .chat-bubble {
+  background: #e2edff;
+}
+
+.chat-form {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.desk-chat .auth-alert {
+  color: #842420;
+}
+
+.approval-card, .recovery-panel {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border: 1px solid #b4c7e5;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.3rem;
+  background: #f4f8ff;
+}
+
+.approval-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.detail-fields {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.65rem 0;
+}
+
+.detail-fields > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.detail-fields dt, .record-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.detail-fields dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.secondary-button {
+  min-height: 2.65rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #aab9cb;
+  border-radius: 0.3rem;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.records-header, .record-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.records-header {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.75rem;
+}
+
+.record-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.record-item:last-child {
+  border-bottom: 0;
+}
+
+.record-item > strong + .record-meta {
+  margin-inline-start: 0.65rem;
+}
+
+.ticket-status {
+  padding: 0.18rem 0.45rem;
+  background: #edf1f6;
+  border-radius: 0.25rem;
+  color: #365370;
+  font-size: 0.85rem;
+}
+
+.record-description, .fault-records li {
+  white-space: pre-wrap;
+}
+
+.fault-records {
+  margin: 0.2rem 0 0.5rem;
+  padding-inline-start: 1.4rem;
+}
+
+@media (max-width: 40rem) {
+  .desk-content {
+    grid-template-columns: 1fr;
+  }
+}

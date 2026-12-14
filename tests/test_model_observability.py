@@ -1,6 +1,5 @@
 import json
 import logging
-import sys
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 from uuid import UUID
@@ -9,13 +8,14 @@ import httpx
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
-from mcp import ClientSession, StdioServerParameters
+from mcp import ClientSession
 from mcp.client.stdio import stdio_client
 
-import policy_draft_graph
-import policy_graph
-import policy_qa
-from model_observability import TRACE_HEADER
+from scripts import policy_graph
+from service_desk.mcp_tools.mcp_policy_client import mcp_server_params
+from service_desk.model_observability import TRACE_HEADER
+from service_desk.rag import policy_qa
+from service_desk.workflows import policy_draft_graph, service_desk_graph
 
 
 USAGE = {"input_tokens": 8, "output_tokens": 3, "total_tokens": 11}
@@ -42,13 +42,9 @@ def fake_policy_model(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_policy_trace_crosses_mcp_and_fastapi(api_base_url, fake_policy_model, caplog):
+async def test_policy_trace_crosses_mcp_and_fastapi(api_base_url, fake_policy_model, caplog, login_token):
     caplog.set_level(logging.INFO)
-    server_params = StdioServerParameters(
-        command=sys.executable,
-        args=[str(policy_draft_graph.PROJECT_DIR / "mcp_policy_server.py")],
-        env={"API_BASE_URL": api_base_url, "MCP_API_TOKEN": "dev-token-u001", "NO_PROXY": "127.0.0.1,localhost"},
-    )
+    server_params = mcp_server_params(api_base_url, await login_token())
     model = SimpleNamespace(ainvoke=AsyncMock(side_effect=[
         AIMessage(content="", usage_metadata=USAGE, tool_calls=[{
             "name": "ask_policy", "args": {"question": "最多能借多久？"}, "id": "policy-call",
@@ -80,11 +76,58 @@ async def test_policy_trace_crosses_mcp_and_fastapi(api_base_url, fake_policy_mo
     assert all(logs[1][field] == str(value) and logs[2][field] == "unknown" for field, value in USAGE.items())
 
 
+@pytest.mark.parametrize("include_devices", [False, True], ids=["policy-only", "mixed-query"])
+@pytest.mark.asyncio
+async def test_service_desk_keeps_policy_sources(api_base_url, fake_policy_model, login_token, include_devices):
+    question = "备用投影仪最多能借多久？"
+    tool_calls = [{"name": "ask_policy", "args": {"question": question}, "id": "policy"}]
+    if include_devices:
+        tool_calls.append({"name": "list_my_devices", "args": {}, "id": "devices"})
+    summarizer = AsyncMock(return_value=AIMessage(content="最长借用七天，名下设备为空。"))
+    model = SimpleNamespace(
+        with_structured_output=lambda schema, include_raw: SimpleNamespace(ainvoke=AsyncMock(return_value={
+            "raw": AIMessage(content=""), "parsed": schema(intent="other"), "parsing_error": None,
+        })),
+        bind_tools=lambda tools: SimpleNamespace(ainvoke=AsyncMock(return_value=AIMessage(
+            content="", tool_calls=tool_calls,
+        ))),
+        ainvoke=summarizer,
+    )
+
+    params = mcp_server_params(api_base_url, await login_token())
+    async with stdio_client(params) as (reader, writer), ClientSession(reader, writer) as session:
+        await session.initialize()
+        graph = await service_desk_graph.build_graph(session, "employee", model)
+        result = await graph.ainvoke({"messages": [HumanMessage(content=question)]})
+
+    answer = result["messages"][-1].content
+    assert "最多 7 个自然日。(来源：[1])" in answer
+    assert "[1] 借用规则.md｜第三条 借用期限" in answer
+    if include_devices:
+        summarizer.assert_awaited_once()
+        assert "名下设备为空" in answer
+    else:
+        summarizer.assert_not_awaited()
+
+
+def test_policy_references_follow_cited_source_ids():
+    sources = [
+        {"id": 1, "source": "借用规则.md", "section": "第二条 借用条件"},
+        {"id": 2, "source": "借用规则.md", "section": "第三条 借用期限"},
+    ]
+    answer = service_desk_graph.format_policy_answer({"answer": "最长七天。(来源：[2])", "sources": sources})
+    assert "**政策来源**" in answer and "第三条 借用期限" in answer
+    assert "第二条 借用条件" not in answer
+    reference = service_desk_graph.format_policy_answer({"answer": "资料没有说明续借次数。", "sources": sources})
+    assert "**检索参考**" in reference
+    assert "**政策来源**" not in reference
+
+
 @pytest.mark.parametrize("trace_header", [None, "has spaces"])
 @pytest.mark.asyncio
-async def test_policy_api_assigns_trace_id(trace_header, api_base_url, fake_policy_model, caplog):
+async def test_policy_api_assigns_trace_id(trace_header, api_base_url, fake_policy_model, caplog, login_token):
     caplog.set_level(logging.INFO)
-    headers = {"Authorization": "Bearer dev-token-u001"}
+    headers = {"Authorization": f"Bearer {await login_token()}"}
     if trace_header is not None:
         headers[TRACE_HEADER] = trace_header
     async with httpx.AsyncClient(trust_env=False) as client:

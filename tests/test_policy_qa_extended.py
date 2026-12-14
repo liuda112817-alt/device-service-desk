@@ -2,7 +2,7 @@ from argparse import Namespace
 
 import pytest
 
-from evaluate_policy_qa_extended import answer_digest, coverage, score, write_json
+from evaluations.evaluate_policy_qa_extended import answer_digest, coverage, score, write_json
 
 
 def test_coverage_distinguishes_partial_and_complete_evidence():

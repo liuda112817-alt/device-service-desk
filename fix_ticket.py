@@ -2,7 +2,9 @@ import os
 import psycopg2
 from dotenv import load_dotenv
 
-load_dotenv()
+from service_desk.paths import ENV_FILE
+
+load_dotenv(ENV_FILE)
 
 def fix_t001():
     db_url = os.getenv("DATABASE_URL")

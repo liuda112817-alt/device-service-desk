@@ -9,7 +9,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 from langchain_core.messages import HumanMessage
 
-from policy_draft_graph import build_graph
+from service_desk.workflows import policy_draft_graph
 
 class FakeCallToolResult:
     """模拟 MCP 的返回结果对象"""
@@ -24,7 +24,7 @@ class FakeCallToolResult:
 def repair_logs(caplog):
     return [
         record.message for record in caplog.records
-        if record.name == "policy_draft_graph"
+        if record.name == policy_draft_graph.logger.name
         and record.message.startswith(("query_execute |", "submit_execute |"))
     ]
 
@@ -35,7 +35,7 @@ async def test_append_fault_ticket_closed_after_preview(caplog):
     测试用例: 工单在预览后关闭
     流程：查询时返回 pending -> 确认 -> 写入时返回 closed -> 重试 -> 状态仍为提交失败
     """
-    caplog.set_level(logging.INFO, logger="policy_draft_graph")
+    caplog.set_level(logging.INFO, logger=policy_draft_graph.logger.name)
     # ==========================================
     # 1. 准备 Mock 数据
     # ==========================================
@@ -66,7 +66,7 @@ async def test_append_fault_ticket_closed_after_preview(caplog):
     checkpointer = InMemorySaver()
 
     # 构建图 (无需真正的大模型，因为在这个分支里根本没有调大模型)
-    app = build_graph(mock_session, mock_llm_with_tools, mock_llm, checkpointer)
+    app = policy_draft_graph.build_graph(mock_session, mock_llm_with_tools, mock_llm, checkpointer)
     
     # ==========================================
     # 2. 构造初始状态 (模拟用户选择“补充”)
@@ -140,7 +140,7 @@ async def test_append_fault_drop_receipt_and_retry(caplog):
     测试用例 2: 补充故障后丢回执，再用原标识恢复
     流程：查询 pending -> 确认 -> 写入超时(抛异常) -> 重试 -> 写入成功
     """
-    caplog.set_level(logging.INFO, logger="policy_draft_graph")
+    caplog.set_level(logging.INFO, logger=policy_draft_graph.logger.name)
 
     mock_session = AsyncMock()
     call_history = []
@@ -167,7 +167,7 @@ async def test_append_fault_drop_receipt_and_retry(caplog):
     mock_llm = MagicMock()
     mock_llm_with_tools = MagicMock()
     checkpointer = InMemorySaver()
-    app = build_graph(mock_session, mock_llm_with_tools, mock_llm, checkpointer)
+    app = policy_draft_graph.build_graph(mock_session, mock_llm_with_tools, mock_llm, checkpointer)
     
     config = {"configurable": {"thread_id": "test_thread_drop_receipt"}}
     trace_id = "test-trace-drop-receipt"

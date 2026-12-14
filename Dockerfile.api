@@ -1,0 +1,25 @@
+# 使用轻量级 Python 3.11 镜像
+FROM python:3.11-slim
+
+# 设置工作目录
+WORKDIR /app
+
+# 部署只用到 CPU 版 PyTorch，其他 Python 依赖仍从 PyPI 安装。
+COPY requirements.txt .
+RUN pip install --no-cache-dir uv==0.13.15
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv --system-certs pip install --system --link-mode=copy --torch-backend=cpu -r requirements.txt
+
+# 复制后端代码、脚本和文档
+COPY service_desk/ ./service_desk/
+COPY scripts/ ./scripts/
+COPY docs/ ./docs/
+
+# 创建数据目录（用于挂载数据卷）
+RUN mkdir -p /app/data /app/model-cache
+
+# 暴露 8001 端口
+EXPOSE 8001
+
+# 启动 FastAPI，注意监听 0.0.0.0 才能被外部访问
+CMD ["uvicorn", "service_desk.api:app", "--host", "0.0.0.0", "--port", "8001"]
