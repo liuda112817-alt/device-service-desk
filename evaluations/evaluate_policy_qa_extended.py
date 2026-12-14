@@ -86,7 +86,7 @@ def capture(args):
         else:
             answer = answer_policy_question(
                 case["question"], persist_dir,
-                show_candidates=candidates.extend, show_evidence=sent_chunks.extend,
+                show_candidates=candidates.extend, show_evidence=sent_chunks.extend, legacy=True,
             )
 
         dense, reranked = evidence_refs(candidates), evidence_refs(sent_chunks)

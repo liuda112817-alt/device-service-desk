@@ -77,9 +77,9 @@ def request_api(
 # 只读工具
 @mcp.tool()
 def ask_policy(question: str, ctx: Context) -> dict[str, Any]:
-    """回答设备报修、借用、归还等公司政策问题，并提供来源。"""
+    """查询报修、接单与验收、设备借还交接、故障码和首次响应规则，返回回答及来源。实时进度须查工单。"""
     trace_id = (ctx.request_context.meta or {}).get("trace_id")
-    data = request_api("POST", "/policy/qa", payload={"question": question}, trace_id=trace_id, timeout=30.0)
+    data = request_api("POST", "/policy/qa", payload={"question": question}, trace_id=trace_id, timeout=90.0)
     return {"answer": data.get("answer", "未能获取到答案。"), "sources": data.get("sources", [])}
 
 

@@ -400,6 +400,7 @@ def ask_policy_question(
             persist_dir=persist_dir,
             generate=partial(generate_policy_answer, trace_id=trace_id),
             show_evidence=capture_sources,
+            trace_id=trace_id,
         )
         return {
             "answer": answer,

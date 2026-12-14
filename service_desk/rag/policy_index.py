@@ -1,10 +1,10 @@
 import os
 import logging
 import chromadb
-from sentence_transformers import SentenceTransformer
+from service_desk.rag.policy_retrieval import MODEL_NAME, get_encoder
 
 from service_desk.paths import POLICY_DOCS_DIR, POLICY_INDEX_DIR
-from service_desk.rag.policy_documents import load_policy_chunks
+from service_desk.rag.policy_documents import corpus_digest, load_policy_chunks
 
 logger = logging.getLogger(__name__)
 
@@ -25,10 +25,10 @@ def ingest_policy_index(docs_dir: str, persist_dir: str) -> None:
     # ---------------------------------------------------------
     # 加载 BGE 模型并编码
     # ---------------------------------------------------------
-    model_name = "BAAI/bge-small-zh-v1.5"
+    model_name = MODEL_NAME
     dimension = 512
     logger.info(f" 正在加载模型: {model_name} (首次加载可能需要几秒钟)...")
-    model = SentenceTransformer(model_name)
+    model = get_encoder()
 
     logger.info("正在计算归一化向量...")
     # normalize_embeddings=True 保证计算出的向量是单位长度（L2范数为1）
@@ -39,7 +39,7 @@ def ingest_policy_index(docs_dir: str, persist_dir: str) -> None:
     # 验证向量形状
     if embeddings_np.shape != (total_chunks, dimension):
         raise ValueError(f"向量维度错误！预期 ({total_chunks}, {dimension})，实际得到 {embeddings_np.shape}")
-    
+
     # ---------------------------------------------------------
     # 初始化 Chroma 持久化客户端
     # ---------------------------------------------------------
@@ -55,11 +55,12 @@ def ingest_policy_index(docs_dir: str, persist_dir: str) -> None:
         "model_name": model_name,        # 模型名称
         "dimension": dimension,          # 向量维度
         "normalized": "True",            # 归一化设置
-        "chunk_count": total_chunks      # 记录切块数量方便核对
+        "chunk_count": total_chunks,
+        "corpus_sha256": corpus_digest(chunks),
     }
 
     # 获取或创建集合，并校验一致性
-    existing_collections  = [col.name for col in client.list_collections()]
+    existing_collections = [col.name for col in client.list_collections()]
 
     if collection_name in existing_collections:
         logger.info(f" 发现已有集合 '{collection_name}'，正在核对配置...")
@@ -76,7 +77,7 @@ def ingest_policy_index(docs_dir: str, persist_dir: str) -> None:
         distance = (collection.configuration.get("hnsw") or {}).get("space")
         if distance != "cosine":
             raise ValueError(f"距离度量不一致！原有: {distance}，当前: cosine")
-        
+
         logger.info(" 配置校验通过，即将执行 upsert 覆盖/更新数据。")
     else:
         logger.info(f" 集合 '{collection_name}' 不存在，正在创建...")
@@ -87,7 +88,7 @@ def ingest_policy_index(docs_dir: str, persist_dir: str) -> None:
             embedding_function=None,
             configuration={"hnsw": {"space": "cosine"}},
         )
-    
+
     # 执行 Upsert (存在则更新，不存在则插入)
     logger.info(" 正在写入向量数据库...")
     collection.upsert(
@@ -96,6 +97,19 @@ def ingest_policy_index(docs_dir: str, persist_dir: str) -> None:
         metadatas=metadatas,
         embeddings=embeddings
     )
+
+    # 只清理本集合中已经从政策目录移除的条款，避免改标题后同时命中新旧制度。
+    # 先验证新条款全部写入，最后才更新版本指纹。此操作应由单个索引作业执行。
+    snapshot = collection.get(include=["documents", "metadatas"])
+    actual = dict(zip(snapshot["ids"], zip(snapshot["documents"], snapshot["metadatas"])))
+    if any(actual.get(row["chunk_id"]) != (row["text"], row["metadata"]) for row in chunks):
+        raise RuntimeError("新条款写入不完整，未清理旧条款，请重新建索引")
+    stale = sorted(set(actual) - set(ids))
+    if stale:
+        collection.delete(ids=stale)
+    if collection.count() != total_chunks:
+        raise RuntimeError("索引条数与条款数不一致")
+    collection.modify(metadata=collection_metadata)
 
     # 按切块 ID 抽查实际写入的原文、来源与向量维度。
     sample = collection.get(
