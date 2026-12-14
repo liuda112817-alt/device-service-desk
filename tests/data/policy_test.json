@@ -1,0 +1,541 @@
+[
+  {
+    "id": "repair-021",
+    "split": "test",
+    "category": "answerable",
+    "question": "维修员说已经处理好了，但我的工单还显示待验收。此时能否当它已关闭，把同一台设备再报一次？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第三条 工单状态与限制"
+      },
+      {
+        "source": "报修规则.md",
+        "section": "第五条 工单关闭"
+      }
+    ],
+    "expected_points": [
+      "待验收尚未关闭，需报修人验收通过才关闭",
+      "同一设备仍有未关闭工单，不能重新建单"
+    ]
+  },
+  {
+    "id": "repair-022",
+    "split": "test",
+    "category": "answerable",
+    "question": "我有一张自己报的待接单工单，想追加一段新现象。补充文字去掉两端空格还有 501 个字符，能原样发吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第四条 补充故障"
+      },
+      {
+        "source": "报修规则.md",
+        "section": "第二条 故障提交"
+      }
+    ],
+    "expected_points": [
+      "原报修人在待接单阶段可以补充新现象",
+      "单次补充最多 500 个字符，501 个不能原样提交"
+    ]
+  },
+  {
+    "id": "repair-023",
+    "split": "test",
+    "category": "answerable",
+    "question": "我名下的笔记本和扩展坞同时坏了，一个工单能把两台设备都报了吗？提交前又选错了一台，怎么处理草稿？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第三条 工单状态与限制"
+      },
+      {
+        "source": "报修规则.md",
+        "section": "第七条 对话草稿与确认"
+      }
+    ],
+    "expected_points": [
+      "不同设备应分别报修",
+      "可取消选错设备的草稿后重新填写"
+    ]
+  },
+  {
+    "id": "repair-024",
+    "split": "test",
+    "category": "answerable",
+    "question": "补充故障后页面让我重试，我选择了停止重试。这会撤销已经写进去的补充吗？我还能自己核对这张工单的全部故障记录吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第九条 报修与补充的提交回执"
+      },
+      {
+        "source": "工单处理与验收.md",
+        "section": "第三条 故障记录查阅范围"
+      }
+    ],
+    "expected_points": [
+      "停止重试不会撤销已成功的补充",
+      "报修人可查询原工单的完整故障记录"
+    ]
+  },
+  {
+    "id": "repair-025",
+    "split": "test",
+    "category": "answerable",
+    "question": "我接的单送去验收后，从我的待处理工单里消失了。这能证明员工验收通过了吗？如果员工退回，我在哪里看原因？",
+    "expected_evidence": [
+      {
+        "source": "工单处理与验收.md",
+        "section": "第四条 维修员的待处理列表"
+      }
+    ],
+    "expected_points": [
+      "待验收与已关闭工单都不在维修员待处理列表，不能断定已通过",
+      "退回后的工单和原因会出现在原维修员的待处理列表"
+    ]
+  },
+  {
+    "id": "repair-026",
+    "split": "test",
+    "category": "answerable",
+    "question": "报修人在外地，我作为维修员刚修好设备。提交结果后能顺便替他点通过吗？他自己要怎么核验？",
+    "expected_evidence": [
+      {
+        "source": "工单处理与验收.md",
+        "section": "第七条 验收权限与通过条件"
+      }
+    ],
+    "expected_points": [
+      "仅原报修人能验收，维修员不得代为通过",
+      "报修人应按原故障场景复测并核对维修结果"
+    ]
+  },
+  {
+    "id": "repair-027",
+    "split": "test",
+    "category": "answerable",
+    "question": "我报的工单还在待验收，重测没通过。能另建新单吗？如果退回，原因写 520 个有效字符可不可以？我还得重新找人接吗？",
+    "expected_evidence": [
+      {
+        "source": "报修规则.md",
+        "section": "第三条 工单状态与限制"
+      },
+      {
+        "source": "工单处理与验收.md",
+        "section": "第八条 验收退回与原因"
+      },
+      {
+        "source": "工单处理与验收.md",
+        "section": "第九条 返工与再次送验"
+      }
+    ],
+    "expected_points": [
+      "待验收仍是未关闭工单，同一设备不能另建新单",
+      "退回原因必填且最多 500 个字符，需要缩短",
+      "退回后由原维修员继续处理，不需重新接单"
+    ]
+  },
+  {
+    "id": "repair-028",
+    "split": "test",
+    "category": "partially_answerable",
+    "question": "我没有维修员账号，只是普通报修员工。能浏览全公司的待接单池吗？公司开通维修员权限要找哪个部门签字？",
+    "expected_evidence": [
+      {
+        "source": "工单处理与验收.md",
+        "section": "第一条 待接单池"
+      }
+    ],
+    "expected_points": [
+      "只有维修员可以浏览待接单池",
+      "资料未规定开通维修员权限的签字部门"
+    ]
+  },
+  {
+    "id": "repair-029",
+    "split": "test",
+    "category": "unanswerable",
+    "question": "我想给上次的维修服务打分，低于几星会触发主管回访？",
+    "expected_evidence": [],
+    "expected_points": [
+      "制度未说明维修评分触发回访的条件"
+    ]
+  },
+  {
+    "id": "repair-030",
+    "split": "test",
+    "category": "unanswerable",
+    "question": "维修单需要开正式发票的话，抬头和纳税人识别号分别填什么？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未提供开票信息，无法给出抬头或纳税人识别号"
+    ]
+  },
+  {
+    "id": "asset-021",
+    "split": "test",
+    "category": "answerable",
+    "question": "领公用测试机要谁审批？如果周一带去客户现场用到周日，算超期吗，出门前还要向 IT 报什么？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第二条 借用条件"
+      },
+      {
+        "source": "借用规则.md",
+        "section": "第三条 借用期限"
+      },
+      {
+        "source": "借用规则.md",
+        "section": "第七条 借用地点变更"
+      }
+    ],
+    "expected_points": [
+      "在资产管理系统提交借用申请，需直属主管审批通过后方可领用",
+      "周一至周日为 7 个自然日，未超过单次上限",
+      "外带前向 IT 备案地点和预计带回日期"
+    ]
+  },
+  {
+    "id": "asset-022",
+    "split": "test",
+    "category": "answerable",
+    "question": "我去领已获批的备用投影仪，带什么证件？借用单上的机器编号和随箱配件要跟谁一起对？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第五条 领用人及代领限制"
+      },
+      {
+        "source": "借用规则.md",
+        "section": "第六条 领用时清点"
+      }
+    ],
+    "expected_points": [
+      "本人携员工证核对身份",
+      "与 IT 发放人员核实设备编号并清点配件"
+    ]
+  },
+  {
+    "id": "asset-023",
+    "split": "test",
+    "category": "answerable",
+    "question": "准备交接显示器，贴纸掉了，出厂序列号还在。能把旁边同型号显示器的编号填进这一栏继续交接吗？",
+    "expected_evidence": [
+      {
+        "source": "设备交接.md",
+        "section": "第四条 编号不一致"
+      },
+      {
+        "source": "设备交接.md",
+        "section": "第三条 交接清单"
+      }
+    ],
+    "expected_points": [
+      "设备编号与出厂序列号须分别登记",
+      "不得借用同型号设备的标签或自行补写编号",
+      "暂停这台设备的交接，交 IT 核实"
+    ]
+  },
+  {
+    "id": "asset-024",
+    "split": "test",
+    "category": "answerable",
+    "question": "维修员已经提交结果，我的电脑正等验收。我是原报修人，能先把它交到新保管人名下，让他替我验收吗？待验收时还允许再填一条故障吗？",
+    "expected_evidence": [
+      {
+        "source": "设备交接.md",
+        "section": "第六条 未完结维修事项"
+      },
+      {
+        "source": "工单处理与验收.md",
+        "section": "第七条 验收权限与通过条件"
+      },
+      {
+        "source": "报修规则.md",
+        "section": "第四条 补充故障"
+      }
+    ],
+    "expected_points": [
+      "该单仍未关闭，暂缓保管人变更",
+      "只有原报修人可以验收，不能代验",
+      "待验收不允许再补充故障"
+    ]
+  },
+  {
+    "id": "asset-025",
+    "split": "test",
+    "category": "answerable",
+    "question": "我归还借来的投影仪时少了遥控器，机身也确认是我不慎磕坏的。两件事分别在什么单上记，后面怎么处理？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第四条 归还配件"
+      },
+      {
+        "source": "归还规则.md",
+        "section": "第二条 异常处理（损坏）"
+      }
+    ],
+    "expected_points": [
+      "在归还单登记缺件，补齐或另行处理后再确认整套归还",
+      "在归还单备注人为损坏，由 IT 按资产定损标准发起赔偿流程"
+    ]
+  },
+  {
+    "id": "asset-026",
+    "split": "test",
+    "category": "answerable",
+    "question": "我的办公电脑要长期转给隔壁部门的新同事。正式交接要哪些人参加？搬到他桌上的当天就自动归他名下吗？",
+    "expected_evidence": [
+      {
+        "source": "设备交接.md",
+        "section": "第一条 适用范围"
+      },
+      {
+        "source": "设备交接.md",
+        "section": "第五条 台账生效时间"
+      }
+    ],
+    "expected_points": [
+      "原保管人、接收人、IT 资产管理员共同办理",
+      "实物搬离不改变登记归属，保管人变更以台账更新为准"
+    ]
+  },
+  {
+    "id": "asset-027",
+    "split": "test",
+    "category": "answerable",
+    "question": "测试提前收工，我想在归还日之前就退掉借的电脑。能提早退吗，项目文件和我自己的文件分别怎么处理？",
+    "expected_evidence": [
+      {
+        "source": "归还规则.md",
+        "section": "第五条 提前归还"
+      },
+      {
+        "source": "归还规则.md",
+        "section": "第六条 归还前的数据处理"
+      }
+    ],
+    "expected_points": [
+      "可提前归还",
+      "工作成果移交到团队指定存储位置，清理本机个人文件"
+    ]
+  },
+  {
+    "id": "asset-028",
+    "split": "test",
+    "category": "partially_answerable",
+    "question": "离职交回长期领用的电脑时，能直接留给接我岗位的同事吗？员工证和门禁卡也交到同一个地方吗？",
+    "expected_evidence": [
+      {
+        "source": "设备交接.md",
+        "section": "第七条 离职交接"
+      }
+    ],
+    "expected_points": [
+      "长期资产须交回 IT，不能自行留给接替岗位的同事",
+      "资料未说明员工证和门禁卡归还地点"
+    ]
+  },
+  {
+    "id": "asset-029",
+    "split": "test",
+    "category": "partially_answerable",
+    "question": "借用单原定今天到期，续借已经批下来并写了新的日期，我按哪个日期还？这种续借最多能批几次？",
+    "expected_evidence": [
+      {
+        "source": "借用规则.md",
+        "section": "第八条 续借待批"
+      }
+    ],
+    "expected_points": [
+      "续借已获批，按批准的新日期归还",
+      "资料未规定续借次数上限"
+    ]
+  },
+  {
+    "id": "asset-030",
+    "split": "test",
+    "category": "unanswerable",
+    "question": "带出去参展的公用投影仪，运输保险费按什么标准报销？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料没有提供运输保险费报销标准"
+    ]
+  },
+  {
+    "id": "it-021",
+    "split": "test",
+    "category": "answerable",
+    "question": "开着盖用笔记本，内屏和外接屏一起黑了。我能直接认定内屏坏了吗？要把两块屏幕的情况分开写吗？",
+    "expected_evidence": [
+      {
+        "source": "办公设备故障指引.md",
+        "section": "第四条 笔记本内屏与外接屏"
+      }
+    ],
+    "expected_points": [
+      "仅凭黑屏不能认定内屏损坏",
+      "应分别记录内屏和外接屏情况，注明开盖使用"
+    ]
+  },
+  {
+    "id": "it-022",
+    "split": "test",
+    "category": "answerable",
+    "question": "同样的 P-01 分别出现在 PR 系列打印机和 PJ 系列投影仪上。两台设备各自提示什么？",
+    "expected_evidence": [
+      {
+        "source": "办公设备故障指引.md",
+        "section": "第六条 打印机 PR 系列 P-01"
+      },
+      {
+        "source": "办公设备故障指引.md",
+        "section": "第八条 投影仪 PJ 系列 P-01"
+      }
+    ],
+    "expected_points": [
+      "PR 打印机的 P-01 表示纸盒未就位",
+      "PJ 投影仪的 P-01 表示未检测到输入信号"
+    ]
+  },
+  {
+    "id": "it-023",
+    "split": "test",
+    "category": "answerable",
+    "question": "周五是公司工作日，周末休息，周一也是工作日。周五 17:30 提交成功的 S2 工单，算上跨周末的情况，首次响应最迟什么时候？",
+    "expected_evidence": [
+      {
+        "source": "服务响应规范.md",
+        "section": "第四条 二级响应（S2）"
+      },
+      {
+        "source": "服务响应规范.md",
+        "section": "第七条 首次响应计时窗口"
+      }
+    ],
+    "expected_points": [
+      "S2 按 2 个服务小时计算，周末不累计",
+      "周五剩 30 分钟，另 90 分钟顺延至周一，最迟周一 10:30"
+    ]
+  },
+  {
+    "id": "it-024",
+    "split": "test",
+    "category": "answerable",
+    "question": "同一故障刚好让五人完全停工，借来的备用机已经送到了，可惜都没有必需的系统权限。是否算可用替代方案，首次响应等级是什么？",
+    "expected_evidence": [
+      {
+        "source": "服务响应规范.md",
+        "section": "第六条 可用替代方案的判定"
+      },
+      {
+        "source": "服务响应规范.md",
+        "section": "第三条 一级响应（S1）"
+      }
+    ],
+    "expected_points": [
+      "缺少必要权限不算可用替代方案",
+      "恰好 5 人符合 S1 人数门槛，首次响应为 30 个服务分钟"
+    ]
+  },
+  {
+    "id": "it-025",
+    "split": "test",
+    "category": "answerable",
+    "question": "会议室的全向麦克风用不了，我得给管理员报哪些情况？换房后会议已经可以继续，这种情形通常按哪一级响应？",
+    "expected_evidence": [
+      {
+        "source": "办公设备故障指引.md",
+        "section": "第十条 会议室设备故障"
+      },
+      {
+        "source": "服务响应规范.md",
+        "section": "第五条 三级响应（S3）"
+      }
+    ],
+    "expected_points": [
+      "提供会议室房间号、具体设备、会议开始时间及有无替代方案",
+      "已有可用替代方案，按 S3 处理"
+    ]
+  },
+  {
+    "id": "it-026",
+    "split": "test",
+    "category": "answerable",
+    "question": "我的独立显示器一直提示无信号，我一人完全无法工作，也没有替代方案。报修要记录哪些信息，首次响应是否意味着两小时内就会修好？",
+    "expected_evidence": [
+      {
+        "source": "办公设备故障指引.md",
+        "section": "第三条 办公显示器无信号"
+      },
+      {
+        "source": "服务响应规范.md",
+        "section": "第四条 二级响应（S2）"
+      },
+      {
+        "source": "服务响应规范.md",
+        "section": "第一条 首次响应的含义"
+      }
+    ],
+    "expected_points": [
+      "记录完整提示、当前输入源及是否经过扩展坞",
+      "1 人停工且无替代方案，按 S2 规定在 2 个服务小时内响应",
+      "首次响应时限不承诺修好时间"
+    ]
+  },
+  {
+    "id": "it-027",
+    "split": "test",
+    "category": "partially_answerable",
+    "question": "DK 系列扩展坞报 D-02，除了外接屏数量、显示端口，还要确认哪些外设是否正常？它坏了换新的具体型号是什么？",
+    "expected_evidence": [
+      {
+        "source": "办公设备故障指引.md",
+        "section": "第九条 扩展坞 DK 系列 D-02"
+      }
+    ],
+    "expected_points": [
+      "确认同一扩展坞上的鼠标、键盘是否还能使用",
+      "资料没有给出换新型号"
+    ]
+  },
+  {
+    "id": "it-028",
+    "split": "test",
+    "category": "partially_answerable",
+    "question": "IT 想远程看一下我的桌面，提交了报修就算授权了吗？有没有规定远程会话必须全程录像？",
+    "expected_evidence": [
+      {
+        "source": "服务响应规范.md",
+        "section": "第十二条 远程协助的授权"
+      }
+    ],
+    "expected_points": [
+      "提交报修不等于授权，远程查看前要说明本次范围并征得员工同意",
+      "资料未规定是否必须全程录像"
+    ]
+  },
+  {
+    "id": "it-029",
+    "split": "test",
+    "category": "unanswerable",
+    "question": "新办公室里每个会议室统一配几只全向麦克风？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料没有给出每间会议室的麦克风配置数量"
+    ]
+  },
+  {
+    "id": "it-030",
+    "split": "test",
+    "category": "unanswerable",
+    "question": "家里办公的宽带费，IT 每个月能报销多少钱？",
+    "expected_evidence": [],
+    "expected_points": [
+      "资料未说明居家办公宽带报销金额"
+    ]
+  }
+]
